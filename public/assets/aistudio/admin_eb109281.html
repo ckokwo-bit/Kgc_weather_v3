@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration | {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Styles spécifiques à l'admin (complémentaires) */
+        .admin-container { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 1rem; }
+        .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+        .tab-btn { background: transparent; border: none; color: var(--slate-400); padding: 0.75rem 1.25rem; cursor: pointer; font-weight: 500; border-radius: var(--radius-md) var(--radius-md) 0 0; transition: all 0.2s; }
+        .tab-btn:hover { color: var(--slate-200); background: rgba(255,255,255,0.05); }
+        .tab-btn.active { color: var(--primary-500); border-bottom: 2px solid var(--primary-500); background: rgba(99,102,241,0.1); }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.25rem; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.08); }
+        .stat-value { font-size: 2rem; font-weight: 700; color: var(--primary-400); }
+        .stat-label { font-size: 0.85rem; color: var(--slate-400); }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; overflow-x: auto; display: block; }
+        .data-table th, .data-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .data-table th { color: var(--slate-300); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .data-table tr:hover { background: rgba(255,255,255,0.03); }
+        .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+        .badge-success { background: rgba(16,185,129,0.2); color: #34d399; }
+        .badge-warning { background: rgba(245,158,11,0.2); color: #fbbf24; }
+        .badge-danger { background: rgba(239,68,68,0.2); color: #f87171; }
+        .badge-info { background: rgba(59,130,246,0.2); color: #60a5fa; }
+        .btn { padding: 0.5rem 1rem; border-radius: var(--radius-md); border: none; cursor: pointer; font-weight: 500; transition: all 0.2s; }
+        .btn-primary { background: var(--primary-600); color: white; }
+        .btn-primary:hover { background: var(--primary-700); transform: translateY(-1px); }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline { background: transparent; border: 1px solid var(--slate-600); color: var(--slate-300); }
+        .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--slate-400); }
+        .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.25rem; color: var(--slate-300); font-size: 0.85rem; }
+        .form-control { width: 100%; padding: 0.6rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; transition: all 0.2s; }
+        .form-control:focus { outline: none; border-color: var(--primary-500); box-shadow: 0 0 0 2px rgba(99,102,241,0.2); }
+        select.form-control { background: rgba(0,0,0,0.3); }
+        textarea.form-control { resize: vertical; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal { background: var(--slate-800); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; max-width: 500px; width: 90%; max-height: 85vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .modal-title { font-size: 1.2rem; font-weight: 600; }
+        .modal-close { background: none; border: none; color: var(--slate-400); font-size: 1.5rem; cursor: pointer; transition: transform 0.2s; }
+        .modal-close:hover { transform: scale(1.1); color: var(--slate-200); }
+        .flex { display: flex; gap: 0.5rem; align-items: center; }
+        .flex-between { justify-content: space-between; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-sm { font-size: 0.8rem; color: var(--slate-400); }
+        .toast-notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--slate-800); border: 1px solid var(--slate-600); color: white; padding: 10px 20px; border-radius: 40px; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 0.6s linear infinite; margin-right: 0.5rem; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .admin-header { flex-direction: column; align-items: flex-start; } .data-table { font-size: 0.8rem; } }
+    </style>
+</head>
+<body class="admin-page" style="background: var(--slate-900); min-height: 100vh;">
+    {% if not logged_in %}
+    <!-- Login Form -->
+    <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1rem;">
+        <div style="background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2rem; width: 100%; max-width: 400px;">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">🔐 Administration</h2>
+            {% if error %}
+            <div style="background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 0.75rem; margin-bottom: 1.5rem; color: #f87171;">⚠️ {{ error }}</div>
+            {% endif %}
+            <form method="POST">
+                <div class="form-group">
+                    <label>Identifiant</label>
+                    <input type="text" name="username" class="form-control" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;">Connexion</button>
+            </form>
+            <p class="text-sm" style="text-align: center; margin-top: 1rem;">{{ company }} — Accès restreint</p>
+        </div>
+    </div>
+    {% else %}
+    <div class="admin-container">
+        <div class="admin-header">
+            <div>
+                <h1 style="font-size: 1.8rem;">📊 Administration</h1>
+                <p style="color: var(--slate-400);">{{ app_name }} v{{ version }}</p>
+            </div>
+            <div class="flex">
+                <span style="color: var(--slate-400);">{{ session.get('admin_ip', '') }}</span>
+                <a href="{{ admin_url }}/logout" class="btn btn-outline">Déconnexion</a>
+            </div>
+        </div>
+
+        <!-- Onglets -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="dashboard">📈 Dashboard</button>
+            <button class="tab-btn" data-tab="announcements">📢 Annonces</button>
+            <button class="tab-btn" data-tab="logs">📋 Logs</button>
+            <button class="tab-btn" data-tab="bans">🚫 Bannissements</button>
+            <button class="tab-btn" data-tab="maintenance">🔧 Maintenance</button>
+            <button class="tab-btn" data-tab="cache">🗂️ Cache</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-pane active">
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value">{{ stats.total_visits|default(0) }}</div><div class="stat-label">Visites totales</div></div>
+                <div class="stat-card"><div class="stat-value">{{ stats.unique_visitors|default(0) }}</div><div class="stat-label">Visiteurs uniques</div></div>
+                <div class="stat-card"><div class="stat-value">{{ stats.visits_today|default(0) }}</div><div class="stat-label">Aujourd'hui</div></div>
+                <div class="stat-card"><div class="stat-value">{{ stats.unresolved_errors|default(0) }}</div><div class="stat-label">Erreurs non résolues</div></div>
+                <div class="stat-card"><div class="stat-value">{{ stats.active_announcements|default(0) }}</div><div class="stat-label">Annonces actives</div></div>
+                <div class="stat-card"><div class="stat-value">{{ stats.banned_ips|default(0) }}</div><div class="stat-label">IP bannies</div></div>
+            </div>
+            
+            <h3 style="margin: 1.5rem 0 1rem;">Top Villes</h3>
+            <table class="data-table">
+                <thead><tr><th>Ville</th><th>Recherches</th></tr></thead>
+                <tbody>
+                    {% for city, count in stats.top_cities %}
+                    <tr><td>{{ city }}</td><td>{{ count }}</td></tr>
+                    {% else %}
+                    <tr><td colspan="2">Aucune donnée</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h3 style="margin: 1.5rem 0 1rem;">Activité récente</h3>
+            <table class="data-table">
+                <thead><tr><th>Heure</th><th>IP</th><th>Ville</th><th>Endpoint</th></tr></thead>
+                <tbody>
+                    {% for conn in stats.recent_connections[:10] %}
+                    <tr><td>{{ conn.timestamp[:19] if conn.timestamp else '' }}</td><td>{{ conn.ip }}</td><td>{{ conn.city_searched or '-' }}</td><td>{{ conn.endpoint }}</td></tr>
+                    {% else %}
+                    <tr><td colspan="4">Aucune activité</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Annonces -->
+        <div id="announcements" class="tab-pane">
+            <div class="flex flex-between" style="margin-bottom: 1.5rem;">
+                <h3>Annonces système</h3>
+                <button class="btn btn-primary" onclick="openAnnouncementModal()">+ Nouvelle annonce</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="announcements-table">
+                    <thead><tr><th>Message</th><th>Type</th><th>Mode</th><th>Portée</th><th>Actif</th><th>Actions</th></tr></thead>
+                    <tbody id="announcements-list">
+                        {% for ann in announcements %}
+                        <tr data-id="{{ ann.id }}">
+                            <td>{{ ann.message[:50] }}{% if ann.message|length > 50 %}...{% endif %}</td>
+                            <td><span class="badge badge-{{ ann.type }}">{{ ann.type }}</span></td>
+                            <td>{{ ann.display_mode }}</td>
+                            <td>{{ ann.scope }}{% if ann.city_filter %} ({{ ann.city_filter }}){% endif %}</td>
+                            <td>{% if ann.is_active %}✅{% else %}❌{% endif %}</td>
+                            <td class="flex" style="gap:0.3rem;">
+                                <button class="btn btn-outline btn-sm" onclick="editAnnouncement({{ ann.id }})">✏️</button>
+                                <button class="btn btn-outline btn-sm" onclick="toggleAnnouncement({{ ann.id }}, {{ ann.is_active|tojson }})">{{ '🔴' if ann.is_active else '🟢' }}</button>
+                                <button class="btn btn-outline btn-sm" onclick="deleteAnnouncement({{ ann.id }})">🗑️</button>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6">Aucune annonce</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div id="logs" class="tab-pane">
+            <h3>Logs administrateur</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="logs-table">
+                    <thead><tr><th>Date</th><th>Admin</th><th>Action</th><th>Détails</th><th>IP</th></tr></thead>
+                    <tbody id="logs-list"><tr><td colspan="5">Chargement...</td></tr></tbody>
+                </table>
+            </div>
+            <h3 style="margin-top: 2rem;">Tentatives de connexion</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="attempts-table">
+                    <thead><tr><th>Date</th><th>IP</th><th>Username</th><th>Succès</th></tr></thead>
+                    <tbody id="attempts-list">
+                        {% for att in login_attempts[:20] %}
+                        <tr><td>{{ att.timestamp[:19] }}</td><td>{{ att.ip }}</td><td>{{ att.username or '-' }}</td><td>{% if att.success %}✅{% else %}❌{% endif %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bannissements -->
+        <div id="bans" class="tab-pane">
+            <h3>IP bannies</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="bans-table">
+                    <thead><tr><th>IP</th><th>Raison</th><th>Type</th><th>Banni le</th><th>Expire</th><th>Actions</th></tr></thead>
+                    <tbody id="banned-list">
+                        {% for ban in banned_ips %}
+                        <tr><td>{{ ban.ip }}</td><td>{{ ban.reason }}</td><td>{{ ban.ban_type }}</td><td>{{ ban.banned_at[:19] }}</td><td>{{ ban.expires_at[:19] if ban.expires_at else 'Jamais' }}</td>
+                            <td><button class="btn btn-outline btn-sm" onclick="unbanIP('{{ ban.ip }}')">Débannir</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Maintenance -->
+        <div id="maintenance" class="tab-pane">
+            <h3>Mode maintenance</h3>
+            <div id="maintenance-status" class="stat-card" style="margin-bottom: 2rem;">
+                {% if maintenance.is_active %}
+                <p><span class="badge badge-warning">ACTIF</span> {{ maintenance.message or 'Site en maintenance' }}</p>
+                <button class="btn btn-danger" onclick="toggleMaintenance(false)">Désactiver</button>
+                {% else %}
+                <p><span class="badge badge-success">INACTIF</span></p>
+                <button class="btn btn-primary" onclick="openMaintenanceModal()">Activer la maintenance</button>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Cache -->
+        <div id="cache" class="tab-pane">
+            <h3>Gestion du cache</h3>
+            <div class="stat-card">
+                <p>Entrées en cache : <strong id="cache-count">{{ stats.cache_size|default(0) }}</strong></p>
+                <button class="btn btn-primary" onclick="clearAllCache()">🗑️ Vider le cache API</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Annonce -->
+    <div id="announcementModal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nouvelle annonce</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="announcementForm">
+                <input type="hidden" id="annId">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="annType" class="form-control">
+                        <option value="info">Info</option>
+                        <option value="warning">Warning</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="success">Success</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="annMessage" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Mode d'affichage</label>
+                    <select id="annMode" class="form-control">
+                        <option value="banner">Bandeau</option>
+                        <option value="popup">Popup</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Portée</label>
+                    <select id="annScope" class="form-control" onchange="toggleCityFilter()">
+                        <option value="all">Tous</option>
+                        <option value="city">Ville spécifique</option>
+                    </select>
+                </div>
+                <div class="form-group" id="cityFilterGroup" style="display: none;">
+                    <label>Ville</label>
+                    <input type="text" id="annCity" class="form-control" placeholder="ex: Goma">
+                </div>
+                <div class="form-group">
+                    <label>Début (optionnel)</label>
+                    <input type="datetime-local" id="annStart" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Fin (optionnel)</label>
+                    <input type="datetime-local" id="annEnd" class="form-control">
+                </div>
+                <div class="flex" style="justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_URL = "{{ admin_url }}";
+        
+        // Gestion des onglets
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+                if (btn.dataset.tab === 'logs') loadLogs();
+            });
+        });
+
+        // Annonces
+        function openAnnouncementModal() {
+            document.getElementById('modalTitle').textContent = 'Nouvelle annonce';
+            document.getElementById('announcementForm').reset();
+            document.getElementById('annId').value = '';
+            document.getElementById('announcementModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('announcementModal').style.display = 'none'; }
+        function toggleCityFilter() {
+            const scope = document.getElementById('annScope').value;
+            document.getElementById('cityFilterGroup').style.display = scope === 'city' ? 'block' : 'none';
+        }
+        
+        // Édition d'une annonce (récupération des données)
+        async function editAnnouncement(id) {
+            try {
+                const resp = await fetch(`${ADMIN_URL}/api/announcements`);
+                const data = await resp.json();
+                const ann = data.announcements.find(a => a.id == id);
+                if (!ann) { showToast('Annonce non trouvée', 'error'); return; }
+                document.getElementById('annId').value = ann.id;
+                document.getElementById('annType').value = ann.type;
+                document.getElementById('annMessage').value = ann.message;
+                document.getElementById('annMode').value = ann.display_mode;
+                document.getElementById('annScope').value = ann.scope;
+                document.getElementById('annCity').value = ann.city_filter || '';
+                document.getElementById('annStart').value = ann.start_time ? ann.start_time.slice(0,16) : '';
+                document.getElementById('annEnd').value = ann.end_time ? ann.end_time.slice(0,16) : '';
+                toggleCityFilter();
+                document.getElementById('modalTitle').textContent = 'Modifier l\'annonce';
+                document.getElementById('announcementModal').style.display = 'flex';
+            } catch(e) { showToast('Erreur chargement annonce', 'error'); }
+        }
+        
+        document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('annId').value;
+            const data = {
+                type: document.getElementById('annType').value,
+                message: document.getElementById('annMessage').value,
+                display_mode: document.getElementById('annMode').value,
+                scope: document.getElementById('annScope').value,
+                city_filter: document.getElementById('annCity').value || null,
+                start_time: document.getElementById('annStart').value || null,
+                end_time: document.getElementById('annEnd').value || null
+            };
+            const url = `${ADMIN_URL}/api/announcements${id ? '?id='+id : ''}`;
+            const method = id ? 'PUT' : 'POST';
+            try {
+                const resp = await fetch(url, { method, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+                const result = await resp.json();
+                if (result.success) { showToast('Annonce enregistrée'); closeModal(); location.reload(); }
+                else { showToast('Erreur', 'error'); }
+            } catch(e) { showToast('Erreur réseau', 'error'); }
+        });
+
+        async function toggleAnnouncement(id, current) {
+            try {
+                await fetch(`${ADMIN_URL}/api/announcements?id=${id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({is_active: !current}) });
+                location.reload();
+            } catch(e) { showToast('Erreur', 'error'); }
+        }
+        async function deleteAnnouncement(id) {
+            if (!confirm('Supprimer cette annonce ?')) return;
+            try {
+                await fetch(`${ADMIN_URL}/api/announcements?id=${id}`, { method: 'DELETE' });
+                location.reload();
+            } catch(e) { showToast('Erreur', 'error'); }
+        }
+
+        // Bannissements
+        async function unbanIP(ip) {
+            if (!confirm(`Débannir ${ip} ?`)) return;
+            try {
+                await fetch(`${ADMIN_URL}/api/banned-ips?ip=${ip}`, { method: 'DELETE' });
+                location.reload();
+            } catch(e) { showToast('Erreur', 'error'); }
+        }
+
+        // Maintenance
+        function openMaintenanceModal() {
+            const msg = prompt('Message de maintenance (optionnel) :');
+            toggleMaintenance(true, msg);
+        }
+        async function toggleMaintenance(active, message = null) {
+            try {
+                await fetch(`${ADMIN_URL}/api/maintenance`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({active, message}) });
+                location.reload();
+            } catch(e) { showToast('Erreur', 'error'); }
+        }
+
+        // Cache
+        async function clearAllCache() {
+            if (!confirm('Vider tout le cache API ?')) return;
+            try {
+                await fetch(`${ADMIN_URL}/api/cache`, { method: 'DELETE' });
+                showToast('Cache vidé');
+                document.getElementById('cache-count').textContent = '0';
+            } catch(e) { showToast('Erreur', 'error'); }
+        }
+
+        // Logs
+        async function loadLogs() {
+            try {
+                const resp = await fetch(`${ADMIN_URL}/api/logs?limit=50`);
+                const data = await resp.json();
+                const tbody = document.getElementById('logs-list');
+                if (data.logs && data.logs.length) {
+                    tbody.innerHTML = data.logs.map(l => `<tr><td>${l.timestamp}</td><td>${l.admin_user || '-'}</td><td>${l.action_type}</td><td>${l.action_details || ''}</td><td>${l.ip || ''}</td></tr>`).join('');
+                } else { tbody.innerHTML = '<tr><td colspan="5">Aucun log</td></tr>'; }
+                
+                const attResp = await fetch(`${ADMIN_URL}/api/login-attempts?limit=30`);
+                const attData = await attResp.json();
+                const attBody = document.getElementById('attempts-list');
+                if (attData.attempts && attData.attempts.length) {
+                    attBody.innerHTML = attData.attempts.map(a => `<tr><td>${a.timestamp}</td><td>${a.ip}</td><td>${a.username || '-'}</td><td>${a.success?'✅':'❌'}</td></tr>`).join('');
+                } else { attBody.innerHTML = '<tr><td colspan="4">Aucune tentative</td></tr>'; }
+            } catch(e) { console.error(e); showToast('Erreur chargement logs', 'error'); }
+        }
+
+        function showToast(msg, type='success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+    {% endif %}
+</body>
+</html>

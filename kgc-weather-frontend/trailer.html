@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KGC Weather V3 — Ouverture</title>
+    <meta name="description" content="Découverte de KGC Weather V3, la météo qui comprend l’Afrique." />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <main class="trailer-stage">
+      <div class="trailer-vignette" aria-hidden="true"></div>
+      <button type="button" class="trailer-skip" id="trailer-skip">Passer</button>
+
+      <!-- Slide 1 (0-2s) -->
+      <section class="trailer-slide is-active" data-slide="0">
+        <img src="assets/backgrounds/clear-day.jpg" alt="" class="trailer-slide__bg" />
+        <div class="trailer-slide__scrim"></div>
+        <div class="trailer-slide__content">
+          <div class="trailer-brand-lockup">
+            <img src="assets/logo/kgc-logo-dark.png" alt="KGC Technologies" class="trailer-brand-logo" />
+            <span class="trailer-brand-word">Weather.</span>
+          </div>
+          <h1 class="js-trailer-split">La météo</h1>
+          <h3 class="mt-4 js-trailer-split-sub"><em>qui comprend l’Afrique</em></h3>
+        </div>
+      </section>
+
+      <!-- Slide 2 (2-4s) -->
+      <section class="trailer-slide trailer-slide--clouds trailer-slide--blur" data-slide="1">
+        <img src="assets/backgrounds/clouds.jpg" alt="" class="trailer-slide__bg" />
+        <div class="trailer-slide__scrim"></div>
+        <div class="trailer-slide__content">
+          <h1>Des prévisions de précision</h1>
+          <h3 class="mt-4"><em>pour toutes les villes d’Afrique et du monde</em></h3>
+        </div>
+      </section>
+
+      <!-- Slide 3 (4-6s) -->
+      <section class="trailer-slide" data-slide="2">
+        <img src="assets/backgrounds/storm.jpg" alt="" class="trailer-slide__bg" />
+        <div class="trailer-slide__scrim"></div>
+        <div class="trailer-slide__flash" aria-hidden="true"></div>
+        <canvas id="trailer-rain-canvas" class="trailer-rain-canvas" aria-hidden="true"></canvas>
+        <div class="trailer-slide__content">
+          <h1 id="trailer-scramble-main">Une intelligence</h1>
+          <h3 class="mt-4"><em id="trailer-scramble-sub">qui vous conseille</em></h3>
+        </div>
+      </section>
+
+      <!-- Slide 4 (6-8s) -->
+      <section class="trailer-slide trailer-slide--rotate" data-slide="3">
+        <img src="assets/backgrounds/dawn-dusk.jpg" alt="" class="trailer-slide__bg" />
+        <div class="trailer-slide__scrim"></div>
+        <div class="trailer-slide__glow-gold" aria-hidden="true"></div>
+        <div class="trailer-slide__content">
+          <h1>Des récompenses</h1>
+          <h3 class="mt-4"><em>chaque jour</em></h3>
+        </div>
+      </section>
+
+      <!-- Slide 5 (8-10s) -->
+      <section class="trailer-slide trailer-slide--finale" data-slide="4">
+        <img src="assets/backgrounds/fog.jpg" alt="" class="trailer-slide__bg" />
+        <div class="trailer-slide__scrim"></div>
+        <div class="trailer-slide__content">
+          <div class="trailer-logo">
+            <img src="assets/logo/kgc-logo-dark.png" alt="KGC Technologies" class="trailer-brand-logo trailer-brand-logo--finale" />
+          </div>
+          <p class="trailer-subtitle">KGC Technologies · Weather V3</p>
+          <div class="trailer-official-links trailer-cta-item">
+            <a href="https://www.facebook.com/profile.php?id=61572130796013" target="_blank" rel="noopener noreferrer" data-trailer-cta>Facebook</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:kgctechnologies1@gmail.com" data-trailer-cta>kgctechnologies1@gmail.com</a>
+          </div>
+          <div class="trailer-ctas">
+            <a href="login.html" class="btn btn-secondary trailer-cta-item" data-trailer-cta>Se connecter</a>
+            <a href="register.html" class="btn btn-primary trailer-cta-item" data-trailer-cta>Créer un compte</a>
+            <a href="dashboard.html" class="trailer-anon-link trailer-cta-item" data-trailer-cta>Continuer en anonyme</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="trailer-progress" aria-hidden="true">
+        <div class="trailer-progress__bar" id="trailer-progress-bar"></div>
+      </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/trailer.js"></script>
+  </body>
+</html>

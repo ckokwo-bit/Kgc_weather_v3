@@ -1,0 +1,6 @@
+{
+  "name": "KGC Weather",
+  "description": "Intelligence météorologique éditoriale pour l'Afrique et le monde : prévisions hyperlocales, analyse de pluie, conseils quotidiens et planificateur.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

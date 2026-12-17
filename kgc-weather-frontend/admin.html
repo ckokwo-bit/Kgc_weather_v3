@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration — KGC Weather V3</title>
+    <meta name="description" content="Console d’administration KGC Weather V3." />
+    <meta name="kgc-admin-base" content="" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/weather-background.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clear" data-moment="night">
+      <div class="weather-bg__image"></div>
+      <div class="weather-bg__glow"></div>
+      <div class="weather-bg__overlay"></div>
+      <div class="weather-bg__vignette"></div>
+      <canvas class="weather-bg__canvas"></canvas>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container">
+        <div class="pt-8 admin-brand-header">
+          <a href="/index.html?from=trailer" class="kgc-brand" aria-label="KGC Weather">
+            <img src="/assets/logo/kgc-logo-dark.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--dark" />
+            <img src="/assets/logo/kgc-logo-light.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--light" />
+          </a>
+          <div>
+            <p class="eyebrow mb-2">Opérations plateforme</p>
+            <h1>Console <em>Administration</em></h1>
+          </div>
+        </div>
+
+        <section class="admin-layout">
+          <aside class="admin-sidebar">
+            <button type="button" class="admin-nav-btn is-active" data-admin-nav="overview">Vue d’ensemble</button>
+            <button type="button" class="admin-nav-btn" data-admin-nav="users">Utilisateurs</button>
+            <button type="button" class="admin-nav-btn" data-admin-nav="announcements">Annonces</button>
+            <button type="button" class="admin-nav-btn" data-admin-nav="ads">Publicités</button>
+            <button type="button" class="admin-nav-btn" data-admin-nav="settings">Paramètres</button>
+            <button type="button" class="admin-nav-btn" data-admin-nav="logs">Logs</button>
+          </aside>
+
+          <div>
+            <section data-admin-panel="overview" class="grid-2 gap-6">
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Utilisateurs inscrits</p>
+                <span class="temp-display" id="adm-stat-users">0</span>
+              </article>
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Messages échangés</p>
+                <span class="temp-display" id="adm-stat-messages">0</span>
+              </article>
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Analyses météo</p>
+                <span class="temp-display" id="adm-stat-analyses">0</span>
+              </article>
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Annonces actives</p>
+                <span class="temp-display" id="adm-stat-announcements">0</span>
+              </article>
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Publicités actives</p>
+                <span class="temp-display" id="adm-stat-ads">0</span>
+              </article>
+              <article class="card-surface">
+                <p class="eyebrow mb-2">Stations en cache</p>
+                <span class="temp-display" id="adm-stat-cache">0</span>
+              </article>
+            </section>
+
+            <section data-admin-panel="users" class="card-surface overflow-auto hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>E-mail</th>
+                    <th>Inscription</th>
+                    <th>XP</th>
+                    <th>Rôle</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-users-body"></tbody>
+              </table>
+            </section>
+
+            <section data-admin-panel="announcements" class="flex-col gap-6 hidden">
+              <form id="adm-ann-form" class="card-surface flex-col gap-4">
+                <p class="eyebrow" id="adm-ann-form-title">Publier une annonce</p>
+                <input type="hidden" id="adm-ann-edit-id" value="" />
+                <div class="grid-2 gap-4">
+                  <select id="adm-ann-type" class="input">
+                    <option value="info">Information</option>
+                    <option value="alert">Alerte météo</option>
+                    <option value="maintenance">Maintenance</option>
+                  </select>
+                  <input type="text" id="adm-ann-msg" class="input" placeholder="Message à diffuser..." required />
+                </div>
+                <div class="grid-2 gap-4">
+                  <select id="adm-ann-scope" class="input">
+                    <option value="all">Cible : Tous les comptes</option>
+                    <option value="FREE">Cible : FREE uniquement</option>
+                    <option value="PREMIUM">Cible : PREMIUM uniquement</option>
+                  </select>
+                  <input type="text" id="adm-ann-country" class="input" placeholder="Pays ciblé (optionnel, ex : Kenya, Sénégal)" />
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="btn btn-primary btn-sm" id="adm-ann-submit-btn">Diffuser l’annonce</button>
+                  <button type="button" class="btn btn-secondary btn-sm hidden" id="adm-ann-cancel-btn">Annuler</button>
+                </div>
+              </form>
+              <div id="adm-announcements-list" class="flex-col gap-4"></div>
+            </section>
+
+            <section data-admin-panel="ads" class="flex-col gap-6 hidden">
+              <form id="adm-ad-form" class="card-surface flex-col gap-4">
+                <p class="eyebrow" id="adm-ad-form-title">Créer un encart partenaire</p>
+                <input type="hidden" id="adm-ad-edit-id" value="" />
+                <div class="grid-2 gap-4">
+                  <input type="text" id="adm-ad-title" class="input" placeholder="Titre court" required />
+                  <select id="adm-ad-placement" class="input">
+                    <option value="dashboard">Emplacement : Dashboard</option>
+                    <option value="landing">Emplacement : Landing</option>
+                    <option value="all">Emplacement : Partout</option>
+                  </select>
+                </div>
+                <input type="text" id="adm-ad-desc" class="input" placeholder="Description courte (optionnelle)" />
+                <div class="grid-2 gap-4">
+                  <input type="url" id="adm-ad-link" class="input" placeholder="https://lien-partenaire.com" />
+                  <label class="flex items-center gap-3 text-sm cursor-pointer">
+                    <input type="checkbox" id="adm-ad-active" checked />
+                    <span>Encart actif</span>
+                  </label>
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="btn btn-primary btn-sm" id="adm-ad-submit-btn">Enregistrer l’encart</button>
+                  <button type="button" class="btn btn-secondary btn-sm hidden" id="adm-ad-cancel-btn">Annuler</button>
+                </div>
+              </form>
+              <div id="adm-ads-list" class="flex-col gap-4"></div>
+            </section>
+
+            <section data-admin-panel="settings" class="card-surface flex-col gap-6 hidden">
+              <form id="adm-settings-form" class="flex-col gap-4">
+                <p class="eyebrow">Paramètres système</p>
+                <label class="flex items-center gap-3 text-sm cursor-pointer">
+                  <input type="checkbox" id="adm-maintenance-mode" />
+                  <span>Activer le mode maintenance (ON / OFF)</span>
+                </label>
+                <div>
+                  <label for="adm-banner-text" class="text-xs text-muted block mb-2">Message de maintenance / bannière</label>
+                  <input type="text" id="adm-banner-text" class="input" placeholder="Ex : Maintenance prévue cette nuit à 02h00" />
+                </div>
+                <div>
+                  <label for="adm-maintenance-until" class="text-xs text-muted block mb-2">Fin estimée (compte à rebours public)</label>
+                  <input type="datetime-local" id="adm-maintenance-until" class="input" />
+                </div>
+                <div>
+                  <label for="adm-chat-limit" class="text-xs text-muted block mb-2">Quota chat journalier (FREE)</label>
+                  <input type="number" id="adm-chat-limit" class="input" min="1" max="100" value="5" />
+                </div>
+                <div>
+                  <label for="adm-cache-ttl" class="text-xs text-muted block mb-2">Durée du cache météo (minutes)</label>
+                  <input type="number" id="adm-cache-ttl" class="input" min="1" max="120" value="15" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Mettre à jour</button>
+              </form>
+
+              <div class="border-b"></div>
+
+              <div class="flex-between flex-wrap gap-4">
+                <div>
+                  <p class="text-sm">Cache météorologique</p>
+                  <p class="text-xs text-muted">Force un nouvel appel Open-Meteo pour toutes les stations.</p>
+                </div>
+                <button type="button" id="adm-clear-cache" class="btn btn-danger btn-sm">Vider le cache</button>
+              </div>
+            </section>
+
+            <section data-admin-panel="logs" class="card-surface overflow-auto hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Horodatage</th>
+                    <th>Acteur</th>
+                    <th>Action</th>
+                    <th>Détails</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-logs-body"></tbody>
+              </table>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="/js/storage.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/weather-bg.js"></script>
+    <script src="/js/components/toast.js"></script>
+    <script src="/js/coins.js"></script>
+    <script src="/js/components/navbar.js"></script>
+    <script src="/js/components/footer.js"></script>
+    <!-- ADMIN_SCRIPT_TAG -->
+  </body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon profil — KGC Weather V3</title>
+    <meta name="description" content="Gérez votre profil, vos préférences et vos villes favorites sur KGC Weather V3." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clear-night">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section">
+        <section class="card-surface flex-between flex-wrap gap-6 mb-8">
+          <div class="flex items-center gap-6">
+            <div class="navbar__avatar" id="profile-avatar">KG</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 id="profile-username">Membre KGC</h1>
+                <span class="badge badge-gold" id="profile-plan-badge">FREE</span>
+              </div>
+              <p class="text-sm text-muted mt-2" id="profile-email">--</p>
+            </div>
+          </div>
+
+          <button type="button" id="profile-logout-btn" class="btn btn-secondary">
+            <img src="assets/icons/log-out.svg" alt="" width="16" height="16" />
+            <span>Déconnexion</span>
+          </button>
+        </section>
+
+        <section class="grid-2 gap-6 mb-8">
+          <article class="card">
+            <p class="eyebrow mb-2">Expérience</p>
+            <strong class="text-mono" id="profile-stat-xp">0 XP</strong>
+          </article>
+          <article class="card">
+            <p class="eyebrow mb-2">Pièces</p>
+            <strong class="text-mono text-gold" id="profile-stat-coins">0</strong>
+          </article>
+          <article class="card">
+            <p class="eyebrow mb-2">Série active</p>
+            <strong class="text-mono" id="profile-stat-streak">0 j</strong>
+          </article>
+          <article class="card">
+            <p class="eyebrow mb-2">Niveau</p>
+            <strong class="text-mono" id="profile-stat-level">Niv. 1</strong>
+          </article>
+        </section>
+
+        <section class="dash-grid">
+          <div class="dash-col">
+            <article class="card-surface">
+              <p class="eyebrow mb-4">Préférences</p>
+
+              <div class="flex-col gap-6">
+                <div>
+                  <span class="text-xs text-muted block mb-2">Apparence</span>
+                  <div class="flex flex-wrap gap-6">
+                    <label class="flex items-center gap-2 text-sm">
+                      <input type="radio" name="pref-theme" value="auto" />
+                      <span>Automatique</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-sm">
+                      <input type="radio" name="pref-theme" value="light" />
+                      <span>Clair</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-sm">
+                      <input type="radio" name="pref-theme" value="dark" checked />
+                      <span>Sombre</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="pref-language" class="text-xs text-muted block mb-2">Langue</label>
+                  <select id="pref-language" class="input">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="pref-mode" class="text-xs text-muted block mb-2">Profil d’usage quotidien</label>
+                  <select id="pref-mode" class="input">
+                    <option value="student">Étudiant / Trajet matin</option>
+                    <option value="merchant">Commerçant / Marché</option>
+                    <option value="household">Foyer / Lessive &amp; courses</option>
+                    <option value="rider">Motard / Livraison</option>
+                  </select>
+                </div>
+
+                <button type="button" id="profile-save-prefs" class="btn btn-primary">Enregistrer les préférences</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="dash-col">
+            <article class="card-surface">
+              <p class="eyebrow mb-4">Villes favorites</p>
+              <div class="relative mb-4">
+                <label for="profile-fav-input" class="sr-only">Ajouter une ville favorite</label>
+                <input type="text" id="profile-fav-input" class="input" placeholder="Ajouter une ville..." autocomplete="off" />
+                <div id="profile-fav-results" class="autocomplete-list hidden"></div>
+              </div>
+              <div id="profile-favorites-list" class="flex-col gap-4"></div>
+            </article>
+
+            <article class="card">
+              <p class="eyebrow text-accent mb-2">Zone sensible</p>
+              <p class="text-sm text-muted mb-4">La suppression de votre compte efface définitivement votre historique et vos points.</p>
+              <button type="button" id="profile-delete-open" class="btn btn-danger btn-sm">Supprimer mon compte</button>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <div class="modal-backdrop" id="delete-account-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <p class="eyebrow text-accent mb-2">Confirmation requise</p>
+        <h2 id="delete-modal-title">Supprimer définitivement le compte ?</h2>
+        <p class="text-sm text-muted mt-4">Cette action est irréversible et supprime toutes vos données associées.</p>
+        <div class="flex gap-4 mt-6">
+          <button type="button" id="profile-delete-cancel" class="btn btn-secondary">Annuler</button>
+          <button type="button" id="profile-delete-confirm" class="btn btn-danger">Confirmer la suppression</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/city-search.js"></script>
+    <script src="js/pages/profile.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

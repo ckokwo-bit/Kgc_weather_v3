@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missions &amp; Badges — KGC Weather V3</title>
+    <meta name="description" content="Suivez vos séries, accomplissez vos missions météo et débloquez vos badges." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clear-day">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section">
+        <header class="mb-8">
+          <p class="eyebrow mb-2">Progression</p>
+          <h1>Missions &amp; <em>Distinctions</em></h1>
+        </header>
+
+        <section class="card-surface mb-8">
+          <div class="flex-between flex-wrap gap-6 mb-6">
+            <div class="flex items-center gap-4">
+              <img src="assets/icons/flame.svg" alt="" width="28" height="28" />
+              <div>
+                <span class="text-xs text-muted block">Série en cours</span>
+                <strong class="text-mono" id="missions-streak">0 jours</strong>
+              </div>
+            </div>
+            <div>
+              <span class="text-xs text-muted block">Niveau actuel</span>
+              <strong class="text-mono" id="missions-level">Niveau 1</strong>
+            </div>
+            <div>
+              <span class="text-xs text-muted block">Solde</span>
+              <strong class="text-mono text-gold" id="missions-coins">0 Pièces</strong>
+            </div>
+          </div>
+
+          <div class="xp-track">
+            <div class="xp-fill" id="missions-xp-bar"></div>
+          </div>
+          <p class="text-xs text-mono text-muted mt-2" id="missions-xp-text">0 / 100 XP</p>
+        </section>
+
+        <section class="mb-8">
+          <p class="eyebrow mb-4">Objectifs du jour</p>
+          <div id="missions-list" class="flex-col gap-4"></div>
+        </section>
+
+        <section>
+          <p class="eyebrow mb-4">Collection de badges</p>
+          <div id="missions-badges" class="grid-2 gap-6"></div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/missions.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

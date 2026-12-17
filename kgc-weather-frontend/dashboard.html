@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulletin météo — KGC Weather V3</title>
+    <meta name="description" content="Bulletin météorologique éditorial et prévisions précises KGC Weather V3." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+    <link rel="stylesheet" href="css/components/modules.css" />
+    <link rel="stylesheet" href="css/pages/dashboard.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clear" data-moment="afternoon">
+      <div class="weather-bg__image"></div>
+      <div class="weather-bg__glow"></div>
+      <div class="weather-bg__flash"></div>
+      <div class="weather-bg__overlay"></div>
+      <div class="weather-bg__vignette"></div>
+      <canvas class="weather-bg__canvas"></canvas>
+    </div>
+
+    <div class="page-shell">
+      <!-- A. HEADER COLLANT (Logo + recherche compacte + paramètres + menu) -->
+      <div id="navbar-root"></div>
+
+      <main class="page-main container dash-main">
+        <div id="dash-streak-banner" class="dash-streak-banner hidden" role="status"></div>
+        <div id="dash-fb-banner" class="dash-fb-banner hidden" role="region" aria-label="Mission Facebook"></div>
+        <div id="dash-announcements-strip" class="dash-announcements-strip hidden" aria-label="Annonces"></div>
+
+        <!-- B. HERO COMPACT -->
+        <section class="dash-hero dash-reveal" aria-label="Météo actuelle">
+          <div class="dash-hero__place-line">
+            <h1 class="dash-hero__city" id="dash-city-name">Localisation...</h1>
+            <span class="dash-hero__country" id="dash-country-name">Votre région</span>
+            <span class="live-indicator dash-hero__live" data-i18n="dash.live">Temps réel</span>
+          </div>
+
+          <div class="dash-hero__temp-line">
+            <span class="dash-hero__temp" id="dash-temp">--°</span>
+            <img id="dash-icon" src="assets/icons/sun.svg" alt="Météo" width="32" height="32" class="dash-hero__icon" />
+          </div>
+
+          <div class="dash-hero__meta-line">
+            <span id="dash-desc" class="dash-hero__desc">Chargement des conditions...</span>
+            <span class="dash-hero__dot" aria-hidden="true">·</span>
+            <span id="dash-feels" class="dash-hero__feels">Ressenti --°</span>
+          </div>
+        </section>
+
+        <!-- C. GRILLE D'ACTIONS RAPIDES (3 cartes côte à côte) -->
+        <section class="dash-actions-section dash-reveal" aria-label="Actions rapides">
+          <div class="dash-actions-grid">
+            <button
+              type="button"
+              id="action-analysis-toggle"
+              class="dash-action-card dash-card-hover dash-press"
+              aria-expanded="false"
+              aria-controls="kgc-analysis-section"
+            >
+              <span class="dash-action-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l2.2 5.4L19.6 10.6l-5.4 2.2L12 18.2l-2.2-5.4-5.4-2.2 5.4-2.2L12 3z" />
+                  <path d="M19 16l.8 2 .8-.8.8.8-.8 2-.8-.8-.8.8z" opacity="0.7" />
+                </svg>
+              </span>
+              <span class="dash-action-card__copy">
+                <strong data-i18n="dash.action_analysis_title">Analyse KGC AI</strong>
+                <small data-i18n="dash.action_analysis_desc">Découvrez l’analyse gratuite du jour</small>
+              </span>
+            </button>
+
+            <button type="button" class="dash-action-card dash-card-hover dash-press" data-drawer="clothing">
+              <span class="dash-action-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+                </svg>
+              </span>
+              <span class="dash-action-card__copy">
+                <strong data-i18n="dash.action_clothing_title">Vêtements</strong>
+                <small data-i18n="dash.action_clothing_desc">La tenue adaptée à ce temps</small>
+              </span>
+            </button>
+
+            <button type="button" class="dash-action-card dash-card-hover dash-press" data-drawer="activities">
+              <span class="dash-action-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </span>
+              <span class="dash-action-card__copy">
+                <strong data-i18n="dash.action_activities_title">Activités</strong>
+                <small data-i18n="dash.action_activities_desc">Idées de sorties et déplacements</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- D. SECTION ANALYSE (Repliable / accordéon, GRATUITE et aérée) -->
+        <section class="analysis-accordion" id="kgc-analysis-section" aria-label="Analyse KGC AI" hidden>
+          <div class="analysis-section dash-card-hover">
+            <div class="analysis-section__topbar">
+              <div>
+                <p class="editorial-label" data-i18n="dash.analysis_label">Lecture IA</p>
+                <h2 class="editorial-title" data-i18n="dash.analysis_title">Synthèse du jour</h2>
+                <p class="editorial-subtitle" id="analysis-subtitle" data-i18n="dash.analysis_subtitle">Lecture contextuelle gratuite et mise à jour en direct</p>
+              </div>
+              <div class="analysis-section__actions">
+                <div class="analysis-confidence-meter hidden" id="analysis-confidence-wrap" aria-label="Indice de confiance">
+                  <span class="analysis-confidence-meter__label" id="analysis-confidence-label">Confiance 85%</span>
+                  <div class="analysis-confidence-meter__track">
+                    <div class="analysis-confidence-meter__fill" id="analysis-confidence-fill"></div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="analysis-top-refresh-btn"
+                  class="analysis-icon-refresh dash-press"
+                  title="Actualiser l’analyse"
+                  aria-label="Actualiser l’analyse"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                    <polyline points="21 3 21 9 15 9" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="analysis-close-btn"
+                  class="analysis-icon-refresh dash-press"
+                  title="Replier l’analyse"
+                  aria-label="Replier l’analyse"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="analysis-section-body"></div>
+          </div>
+        </section>
+
+        <!-- E. CADRANS (Conditions atmosphériques : 2x2 mobile, 4x1 desktop) -->
+        <section class="dash-conditions-section dash-reveal" aria-label="Conditions atmosphériques">
+          <div class="editorial-head">
+            <p class="editorial-label" data-i18n="dash.conditions_label">Mesures en direct</p>
+            <h2 class="editorial-title" data-i18n="dash.conditions_title">Conditions atmosphériques</h2>
+            <p class="editorial-subtitle" id="dash-conditions-subtitle">Données relevées en temps réel</p>
+          </div>
+          <div id="dash-conditions" class="dials-grid"></div>
+        </section>
+
+        <!-- F. GRAPHIQUES (24h et 7 jours côte à côte desktop, empilés mobile) -->
+        <section class="dash-charts-grid dash-reveal" aria-label="Prévisions météo">
+          <article class="card-surface dash-card-hover dash-chart-card">
+            <div class="editorial-head editorial-head--compact">
+              <p class="editorial-label" data-i18n="dash.hourly_label">Prévisions 24h</p>
+              <h2 class="editorial-title" data-i18n="dash.hourly_title">Évolution horaire</h2>
+              <p class="editorial-subtitle" data-i18n="dash.hourly_subtitle">Courbe thermique et probabilité de pluie sur la journée</p>
+            </div>
+            <canvas id="hourly-canvas" class="hourly-canvas"></canvas>
+          </article>
+
+          <article class="card-surface dash-card-hover dash-chart-card">
+            <div class="editorial-head editorial-head--compact">
+              <p class="editorial-label" data-i18n="dash.seven_day_label">Tendance 7 jours</p>
+              <h2 class="editorial-title" data-i18n="dash.seven_day_title">Semaine à venir</h2>
+              <p class="editorial-subtitle" data-i18n="dash.seven_day_subtitle">Maximales en terracotta et minimales en bleu-gris</p>
+            </div>
+            <div class="seven-day-fade-shell">
+              <div id="seven-day-grid" class="seven-day-chart-wrap"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Retour utilisateur discret -->
+        <section class="dash-feedback-section dash-reveal">
+          <article class="card-surface dash-card-hover flex-between flex-wrap gap-4 dash-feedback-card">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs text-muted mr-2" data-i18n="dash.feedback_prompt">Ce bulletin vous est utile ?</span>
+              <button type="button" id="btn-like" class="btn btn-secondary btn-sm dash-press">
+                <img src="assets/icons/thumbs-up.svg" alt="" width="15" height="15" />
+                <span id="feedback-like-count">0</span>
+              </button>
+              <button type="button" id="btn-dislike" class="btn btn-secondary btn-sm dash-press">
+                <img src="assets/icons/thumbs-down.svg" alt="" width="15" height="15" />
+                <span id="feedback-dislike-count">0</span>
+              </button>
+            </div>
+            <button type="button" id="btn-share" class="btn btn-secondary btn-sm dash-press">
+              <img src="assets/icons/share.svg" alt="" width="15" height="15" />
+              <span data-i18n="dash.share">Partager</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- Encart partenaire discret (administré depuis la console) -->
+        <section id="dash-ad-slot" class="ad-banner-slot hidden mt-6" aria-label="Partenaire"></section>
+
+        <!-- Drawers Vêtements & Activités -->
+        <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+        <aside class="drawer" id="drawerClothing" role="dialog" aria-modal="true" aria-labelledby="drawerClothingTitle" aria-hidden="true">
+          <header class="drawer__header">
+            <span class="drawer__label" id="drawerClothingTitle">Tenue du jour</span>
+            <button type="button" class="drawer__close" data-close aria-label="Fermer les recommandations vestimentaires">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </header>
+          <div class="drawer__body" id="clothingBody"></div>
+        </aside>
+
+        <aside class="drawer" id="drawerActivities" role="dialog" aria-modal="true" aria-labelledby="drawerActivitiesTitle" aria-hidden="true">
+          <header class="drawer__header">
+            <span class="drawer__label" id="drawerActivitiesTitle">Activités recommandées</span>
+            <button type="button" class="drawer__close" data-close aria-label="Fermer les activités recommandées">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </header>
+          <div class="drawer__body" id="activitiesBody"></div>
+        </aside>
+      </main>
+
+      <!-- G. FOOTER -->
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/city-search.js"></script>
+    <script src="js/components/weather-card.js"></script>
+    <script src="js/components/hourly-chart.js"></script>
+    <script src="js/components/seven-day.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/components/modules.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription — KGC Weather V3</title>
+    <meta name="description" content="Créez votre compte gratuit sur KGC Weather V3." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+    <link rel="stylesheet" href="css/pages/auth.css" />
+  </head>
+  <body data-page="register">
+    <main class="auth-page">
+      <!-- Arrière-plan radial identique au hero du landing + particules discrètes -->
+      <div class="auth-bg" aria-hidden="true">
+        <canvas id="auth-particles" class="auth-particles"></canvas>
+      </div>
+
+      <!-- En-tête minimaliste : retour à gauche, identité KGC au centre, thème à droite -->
+      <header class="auth-header">
+        <div class="auth-header__inner">
+          <a href="index.html?from=trailer" class="auth-back" aria-label="Retour à l’accueil">
+            <span aria-hidden="true">←</span>
+            <span>Retour</span>
+          </a>
+
+          <a href="index.html?from=trailer" class="kgc-brand auth-header__brand" aria-label="KGC Weather — Accueil">
+            <img src="assets/logo/kgc-logo-dark.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--dark" />
+            <img src="assets/logo/kgc-logo-light.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--light" />
+            <span class="kgc-brand__text">KGC <em>Weather</em></span>
+          </a>
+
+          <div class="auth-header__actions">
+            <button type="button" id="auth-theme-toggle" class="auth-theme-btn" title="Changer de thème" aria-label="Changer de thème">
+              <img id="auth-theme-icon" src="assets/icons/sun.svg" alt="" width="16" height="16" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Carte centrée éditoriale -->
+      <section class="auth-content" aria-label="Formulaire d’inscription">
+        <div class="auth-card" id="auth-card">
+          <span class="label auth-stagger">INSCRIPTION</span>
+          <h1 class="auth-stagger js-auth-split">Créer un <em>compte</em>.</h1>
+          <p class="auth-subtitle auth-stagger">
+            Rejoignez KGC Weather pour sauvegarder vos villes, séries et analyses.
+          </p>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-field auth-stagger">
+              <label class="form-label" for="reg-username">Nom complet</label>
+              <div class="form-input-wrap">
+                <input
+                  type="text"
+                  id="reg-username"
+                  class="form-input"
+                  placeholder="Amina Mbaye"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <span class="form-error" id="reg-username-error" data-for="reg-username" role="alert"></span>
+            </div>
+
+            <div class="form-field auth-stagger">
+              <label class="form-label" for="reg-email">Adresse e-mail</label>
+              <div class="form-input-wrap">
+                <input
+                  type="email"
+                  id="reg-email"
+                  class="form-input"
+                  placeholder="vous@domaine.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <span class="form-error" id="reg-email-error" data-for="reg-email" role="alert"></span>
+            </div>
+
+            <div class="form-field auth-stagger">
+              <label class="form-label" for="reg-password">Mot de passe</label>
+              <div class="form-input-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  class="form-input form-input--with-icon"
+                  placeholder="6 caractères minimum"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="form-eye-btn"
+                  data-toggle-password="reg-password"
+                  aria-label="Afficher le mot de passe"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <div class="password-strength" id="password-strength" aria-live="polite">
+                <div class="password-strength__bars">
+                  <span class="password-strength__seg"><span class="password-strength__seg-fill" data-seg="1"></span></span>
+                  <span class="password-strength__seg"><span class="password-strength__seg-fill" data-seg="2"></span></span>
+                  <span class="password-strength__seg"><span class="password-strength__seg-fill" data-seg="3"></span></span>
+                </div>
+                <span class="password-strength__label" id="password-meter-label"></span>
+              </div>
+              <span class="form-error" id="reg-password-error" data-for="reg-password" role="alert"></span>
+            </div>
+
+            <div class="form-field auth-stagger">
+              <label class="form-label" for="reg-confirm">Confirmer le mot de passe</label>
+              <div class="form-input-wrap">
+                <input
+                  type="password"
+                  id="reg-confirm"
+                  class="form-input form-input--with-icon"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                  required
+                />
+                <span class="form-check-icon" id="reg-confirm-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <button
+                  type="button"
+                  class="form-eye-btn"
+                  data-toggle-password="reg-confirm"
+                  aria-label="Afficher le mot de passe"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <span class="form-error" id="reg-confirm-error" data-for="reg-confirm" role="alert"></span>
+            </div>
+
+            <div class="form-field auth-stagger">
+              <label class="form-label" for="reg-referral">Code de parrainage (optionnel)</label>
+              <div class="form-input-wrap">
+                <input
+                  type="text"
+                  id="reg-referral"
+                  class="form-input"
+                  placeholder="KGC-XXXX"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="form-field auth-stagger">
+              <label class="auth-checkbox">
+                <input type="checkbox" id="reg-cgu" />
+                <span>
+                  J’accepte les <a href="terms.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a>
+                  et la <a href="privacy.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.
+                </span>
+              </label>
+              <span class="form-error" id="reg-cgu-error" data-for="reg-cgu" role="alert"></span>
+            </div>
+
+            <button type="submit" id="register-submit" class="btn-auth auth-stagger">
+              <span>Créer mon compte</span>
+              <svg class="btn-auth__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <div class="auth-divider auth-stagger"><span>ou</span></div>
+
+          <a href="dashboard.html" class="btn-auth-secondary auth-stagger">
+            Continuer en anonyme
+          </a>
+
+          <p class="auth-switch auth-stagger">
+            Déjà un compte ?
+            <a href="login.html" class="link">Se connecter</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/pages/register.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

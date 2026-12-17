@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planificateur d’événements — KGC Weather V3</title>
+    <meta name="description" content="Évaluez le risque météorologique d’une sortie ou d’un événement extérieur." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clouds">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section">
+        <header class="mb-8">
+          <p class="eyebrow mb-2">Préparation logistique</p>
+          <h1>Planificateur <em>d’événements</em></h1>
+        </header>
+
+        <section class="dash-grid">
+          <form id="planner-form" class="card-surface flex-col gap-6">
+            <div class="relative">
+              <label for="planner-city" class="text-xs text-muted block mb-2">Ville de l’événement</label>
+              <input type="text" id="planner-city" class="input" placeholder="Ex : Nairobi, Dakar, Kinshasa..." required autocomplete="off" />
+              <div id="planner-city-results" class="autocomplete-list hidden"></div>
+            </div>
+
+            <div>
+              <label for="planner-date" class="text-xs text-muted block mb-2">Date prévue</label>
+              <input type="date" id="planner-date" class="input" required />
+            </div>
+
+            <div>
+              <label for="planner-type" class="text-xs text-muted block mb-2">Type d’activité</label>
+              <select id="planner-type" class="input">
+                <option value="Mariage / Réception">Mariage / Réception en plein air</option>
+                <option value="Marché / Foire">Marché / Foire commerciale</option>
+                <option value="Randonnée / Sport">Randonnée / Sport extérieur</option>
+                <option value="Chantier / Travaux">Chantier / Travaux</option>
+                <option value="Livraison / Route">Livraison / Trajet longue distance</option>
+              </select>
+            </div>
+
+            <button type="submit" id="planner-submit-btn" class="btn btn-primary btn-lg">Évaluer le créneau (−50 coins)</button>
+            <div id="planner-coins-notice" class="hidden text-sm"></div>
+          </form>
+
+          <article id="planner-results" class="card-surface auth-gate hidden">
+            <div class="flex-between flex-wrap gap-4 mb-6">
+              <div>
+                <p class="eyebrow mb-2">Indice de faisabilité</p>
+                <span class="temp-display" id="planner-score">9/10</span>
+                <p class="text-sm text-muted mt-2" id="planner-summary"></p>
+              </div>
+              <span class="badge" id="planner-risk-badge">Conditions favorables</span>
+            </div>
+
+            <div id="planner-gate-body">
+              <p class="text-xs text-gold mb-2">Recommandations opérationnelles</p>
+              <ul id="planner-recs" class="flex-col gap-2 mb-6"></ul>
+              <p class="text-sm" id="planner-advice"></p>
+            </div>
+
+            <div id="planner-gate-overlay" class="auth-gate__overlay hidden">
+              <span class="badge badge-accent">Analyse détaillée réservée</span>
+              <p class="text-sm">Connectez-vous pour évaluer un créneau (50 KGC Coins).</p>
+              <a href="login.html" class="btn btn-primary btn-sm">Se connecter</a>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/city-search.js"></script>
+    <script src="js/pages/planner.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

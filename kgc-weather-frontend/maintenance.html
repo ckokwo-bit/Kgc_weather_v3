@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance — KGC Weather V3</title>
+    <meta name="description" content="KGC Weather V3 est temporairement en maintenance. Nous revenons très bientôt." />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body data-page="maintenance">
+    <div id="weather-bg" class="weather-bg" data-condition="clear" data-moment="night">
+      <div class="weather-bg__image"></div>
+      <div class="weather-bg__glow"></div>
+      <div class="weather-bg__overlay"></div>
+      <div class="weather-bg__vignette"></div>
+      <canvas class="weather-bg__canvas"></canvas>
+    </div>
+
+    <main class="page-shell maintenance-stage">
+      <img src="assets/logo/kgc-logo-dark.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--dark maintenance-logo" />
+      <img src="assets/logo/kgc-logo-light.png" alt="KGC Technologies" class="kgc-brand__logo kgc-brand__logo--light maintenance-logo" />
+      <p class="eyebrow">Intervention en cours</p>
+      <h1>Nous améliorons le <em>bulletin</em>.</h1>
+      <p class="text-muted" id="maintenance-message" style="max-width: 48ch;">
+        KGC Weather V3 est momentanément en maintenance pour optimiser la précision de nos prévisions. Merci de votre patience.
+      </p>
+      <p class="text-mono text-gold hidden" id="maintenance-countdown"></p>
+      <div class="flex flex-wrap gap-4" style="justify-content: center;">
+        <a href="https://www.facebook.com/profile.php?id=61572130796013" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Suivez-nous sur Facebook
+        </a>
+        <a href="mailto:kgctechnologies1@gmail.com" class="btn btn-secondary">
+          kgctechnologies1@gmail.com
+        </a>
+      </div>
+      <p class="text-xs text-muted mt-4">
+        © <span id="maintenance-year"></span> KGC Technologies — <a href="mailto:kgctechnologies1@gmail.com">kgctechnologies1@gmail.com</a>
+      </p>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+      document.getElementById('maintenance-year').textContent = new Date().getFullYear();
+      (async function () {
+        const msgEl = document.getElementById('maintenance-message');
+        const cdEl = document.getElementById('maintenance-countdown');
+        try {
+          const resp = await fetch('/api/maintenance/status');
+          const data = await resp.json();
+          if (data?.maintenance_message && msgEl) {
+            msgEl.textContent = data.maintenance_message;
+          }
+          if (data?.maintenance_until && cdEl) {
+            const targetMs = new Date(data.maintenance_until).getTime();
+            if (Number.isFinite(targetMs)) {
+              const tick = () => {
+                const diff = Math.max(0, targetMs - Date.now());
+                if (diff <= 0) {
+                  cdEl.textContent = 'Réouverture imminente…';
+                  return;
+                }
+                const hrs = Math.floor(diff / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                cdEl.textContent =
+                  'Reprise estimée dans ' +
+                  String(hrs).padStart(2, '0') +
+                  ':' +
+                  String(mins).padStart(2, '0') +
+                  ':' +
+                  String(secs).padStart(2, '0');
+                cdEl.classList.remove('hidden');
+              };
+              tick();
+              window.setInterval(tick, 1000);
+            }
+          }
+        } catch {
+          // Conserver le message par défaut hors-ligne
+        }
+      })();
+    </script>
+  </body>
+</html>

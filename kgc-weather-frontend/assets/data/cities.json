@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Goma",
+    "country": "RD Congo",
+    "region": "Afrique Centrale",
+    "lat": -1.6585,
+    "lon": 29.2203,
+    "elevation": 1490
+  },
+  {
+    "name": "Kinshasa",
+    "country": "RD Congo",
+    "region": "Afrique Centrale",
+    "lat": -4.3276,
+    "lon": 15.3136,
+    "elevation": 240
+  },
+  {
+    "name": "Bukavu",
+    "country": "RD Congo",
+    "region": "Afrique Centrale",
+    "lat": -2.5083,
+    "lon": 28.8608,
+    "elevation": 1498
+  },
+  {
+    "name": "Lubumbashi",
+    "country": "RD Congo",
+    "region": "Afrique Centrale",
+    "lat": -11.6876,
+    "lon": 27.5026,
+    "elevation": 1208
+  },
+  {
+    "name": "Kigali",
+    "country": "Rwanda",
+    "region": "Afrique de l’Est",
+    "lat": -1.9441,
+    "lon": 30.0619,
+    "elevation": 1567
+  },
+  {
+    "name": "Bujumbura",
+    "country": "Burundi",
+    "region": "Afrique de l’Est",
+    "lat": -3.3822,
+    "lon": 29.3644,
+    "elevation": 774
+  },
+  {
+    "name": "Nairobi",
+    "country": "Kenya",
+    "region": "Afrique de l’Est",
+    "lat": -1.2921,
+    "lon": 36.8219,
+    "elevation": 1795
+  },
+  {
+    "name": "Mombasa",
+    "country": "Kenya",
+    "region": "Afrique de l’Est",
+    "lat": -4.0435,
+    "lon": 39.6682,
+    "elevation": 17
+  },
+  {
+    "name": "Kampala",
+    "country": "Ouganda",
+    "region": "Afrique de l’Est",
+    "lat": 0.3476,
+    "lon": 32.5825,
+    "elevation": 1190
+  },
+  {
+    "name": "Dar es Salaam",
+    "country": "Tanzanie",
+    "region": "Afrique de l’Est",
+    "lat": -6.7924,
+    "lon": 39.2083,
+    "elevation": 16
+  },
+  {
+    "name": "Addis-Abeba",
+    "country": "Éthiopie",
+    "region": "Afrique de l’Est",
+    "lat": 9.032,
+    "lon": 38.7469,
+    "elevation": 2355
+  },
+  {
+    "name": "Djibouti",
+    "country": "Djibouti",
+    "region": "Afrique de l’Est",
+    "lat": 11.5721,
+    "lon": 43.1456,
+    "elevation": 14
+  },
+  {
+    "name": "Mogadiscio",
+    "country": "Somalie",
+    "region": "Afrique de l’Est",
+    "lat": 2.0469,
+    "lon": 45.3182,
+    "elevation": 9
+  },
+  {
+    "name": "Lagos",
+    "country": "Nigeria",
+    "region": "Afrique de l’Ouest",
+    "lat": 6.5244,
+    "lon": 3.3792,
+    "elevation": 11
+  },
+  {
+    "name": "Abuja",
+    "country": "Nigeria",
+    "region": "Afrique de l’Ouest",
+    "lat": 9.0765,
+    "lon": 7.3986,
+    "elevation": 476
+  },
+  {
+    "name": "Dakar",
+    "country": "Sénégal",
+    "region": "Afrique de l’Ouest",
+    "lat": 14.7167,
+    "lon": -17.4677,
+    "elevation": 22
+  },
+  {
+    "name": "Abidjan",
+    "country": "Côte d’Ivoire",
+    "region": "Afrique de l’Ouest",
+    "lat": 5.36,
+    "lon": -4.0083,
+    "elevation": 18
+  },
+  {
+    "name": "Accra",
+    "country": "Ghana",
+    "region": "Afrique de l’Ouest",
+    "lat": 5.6037,
+    "lon": -0.187,
+    "elevation": 61
+  },
+  {
+    "name": "Bamako",
+    "country": "Mali",
+    "region": "Afrique de l’Ouest",
+    "lat": 12.6392,
+    "lon": -8.0029,
+    "elevation": 350
+  },
+  {
+    "name": "Ouagadougou",
+    "country": "Burkina Faso",
+    "region": "Afrique de l’Ouest",
+    "lat": 12.3714,
+    "lon": -1.5197,
+    "elevation": 305
+  },
+  {
+    "name": "Niamey",
+    "country": "Niger",
+    "region": "Afrique de l’Ouest",
+    "lat": 13.5116,
+    "lon": 2.1254,
+    "elevation": 207
+  },
+  {
+    "name": "Conakry",
+    "country": "Guinée",
+    "region": "Afrique de l’Ouest",
+    "lat": 9.6412,
+    "lon": -13.5784,
+    "elevation": 13
+  },
+  {
+    "name": "Lomé",
+    "country": "Togo",
+    "region": "Afrique de l’Ouest",
+    "lat": 6.1375,
+    "lon": 1.2123,
+    "elevation": 10
+  },
+  {
+    "name": "Cotonou",
+    "country": "Bénin",
+    "region": "Afrique de l’Ouest",
+    "lat": 6.3703,
+    "lon": 2.3912,
+    "elevation": 6
+  },
+  {
+    "name": "Nouakchott",
+    "country": "Mauritanie",
+    "region": "Afrique de l’Ouest",
+    "lat": 18.0735,
+    "lon": -15.9582,
+    "elevation": 7
+  },
+  {
+    "name": "Douala",
+    "country": "Cameroun",
+    "region": "Afrique Centrale",
+    "lat": 4.0511,
+    "lon": 9.7679,
+    "elevation": 13
+  },
+  {
+    "name": "Yaoundé",
+    "country": "Cameroun",
+    "region": "Afrique Centrale",
+    "lat": 3.848,
+    "lon": 11.5021,
+    "elevation": 726
+  },
+  {
+    "name": "Libreville",
+    "country": "Gabon",
+    "region": "Afrique Centrale",
+    "lat": 0.4162,
+    "lon": 9.4673,
+    "elevation": 12
+  },
+  {
+    "name": "Brazzaville",
+    "country": "Congo",
+    "region": "Afrique Centrale",
+    "lat": -4.2634,
+    "lon": 15.2429,
+    "elevation": 320
+  },
+  {
+    "name": "Pointe-Noire",
+    "country": "Congo",
+    "region": "Afrique Centrale",
+    "lat": -4.7761,
+    "lon": 11.8635,
+    "elevation": 17
+  },
+  {
+    "name": "Bangui",
+    "country": "Centrafrique",
+    "region": "Afrique Centrale",
+    "lat": 4.3947,
+    "lon": 18.5582,
+    "elevation": 369
+  },
+  {
+    "name": "N’Djamena",
+    "country": "Tchad",
+    "region": "Afrique Centrale",
+    "lat": 12.1348,
+    "lon": 15.0557,
+    "elevation": 298
+  },
+  {
+    "name": "Luanda",
+    "country": "Angola",
+    "region": "Afrique Australe",
+    "lat": -8.839,
+    "lon": 13.2894,
+    "elevation": 6
+  },
+  {
+    "name": "Johannesburg",
+    "country": "Afrique du Sud",
+    "region": "Afrique Australe",
+    "lat": -26.2041,
+    "lon": 28.0473,
+    "elevation": 1753
+  },
+  {
+    "name": "Le Cap",
+    "country": "Afrique du Sud",
+    "region": "Afrique Australe",
+    "lat": -33.9249,
+    "lon": 18.4241,
+    "elevation": 25
+  },
+  {
+    "name": "Durban",
+    "country": "Afrique du Sud",
+    "region": "Afrique Australe",
+    "lat": -29.8587,
+    "lon": 31.0218,
+    "elevation": 8
+  },
+  {
+    "name": "Windhoek",
+    "country": "Namibie",
+    "region": "Afrique Australe",
+    "lat": -22.5609,
+    "lon": 17.0658,
+    "elevation": 1655
+  },
+  {
+    "name": "Gaborone",
+    "country": "Botswana",
+    "region": "Afrique Australe",
+    "lat": -24.6282,
+    "lon": 25.9231,
+    "elevation": 1014
+  },
+  {
+    "name": "Lusaka",
+    "country": "Zambie",
+    "region": "Afrique Australe",
+    "lat": -15.3875,
+    "lon": 28.3228,
+    "elevation": 1277
+  },
+  {
+    "name": "Harare",
+    "country": "Zimbabwe",
+    "region": "Afrique Australe",
+    "lat": -17.8252,
+    "lon": 31.0335,
+    "elevation": 1490
+  },
+  {
+    "name": "Maputo",
+    "country": "Mozambique",
+    "region": "Afrique Australe",
+    "lat": -25.9692,
+    "lon": 32.5732,
+    "elevation": 47
+  },
+  {
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "region": "Afrique Australe",
+    "lat": -18.8792,
+    "lon": 47.5079,
+    "elevation": 1276
+  },
+  {
+    "name": "Le Caire",
+    "country": "Égypte",
+    "region": "Afrique du Nord",
+    "lat": 30.0444,
+    "lon": 31.2357,
+    "elevation": 23
+  },
+  {
+    "name": "Alexandrie",
+    "country": "Égypte",
+    "region": "Afrique du Nord",
+    "lat": 31.2001,
+    "lon": 29.9187,
+    "elevation": 5
+  },
+  {
+    "name": "Louxor",
+    "country": "Égypte",
+    "region": "Afrique du Nord",
+    "lat": 25.6872,
+    "lon": 32.6396,
+    "elevation": 76
+  },
+  {
+    "name": "Casablanca",
+    "country": "Maroc",
+    "region": "Afrique du Nord",
+    "lat": 33.5731,
+    "lon": -7.5898,
+    "elevation": 27
+  },
+  {
+    "name": "Marrakech",
+    "country": "Maroc",
+    "region": "Afrique du Nord",
+    "lat": 31.6295,
+    "lon": -7.9811,
+    "elevation": 466
+  },
+  {
+    "name": "Tanger",
+    "country": "Maroc",
+    "region": "Afrique du Nord",
+    "lat": 35.7595,
+    "lon": -5.834,
+    "elevation": 15
+  },
+  {
+    "name": "Tunis",
+    "country": "Tunisie",
+    "region": "Afrique du Nord",
+    "lat": 36.8065,
+    "lon": 10.1815,
+    "elevation": 4
+  },
+  {
+    "name": "Alger",
+    "country": "Algérie",
+    "region": "Afrique du Nord",
+    "lat": 36.7538,
+    "lon": 3.0588,
+    "elevation": 50
+  }
+]

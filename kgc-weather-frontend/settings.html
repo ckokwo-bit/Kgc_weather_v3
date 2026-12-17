@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paramètres — KGC Weather V3</title>
+    <meta name="description" content="Configurez l’apparence, la langue, les unités et votre mode utilisateur sur KGC Weather V3." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/settings.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body data-page="settings">
+    <div id="weather-bg" class="weather-bg" data-condition="clear-night">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section settings-page">
+        <header class="settings-header mb-8">
+          <div>
+            <p class="eyebrow mb-2">Préférences système</p>
+            <h1>Paramètres <em>généraux</em></h1>
+          </div>
+          <span class="badge" id="settings-save-status">Synchronisation automatique</span>
+        </header>
+
+        <div class="settings-grid">
+          <section class="card-surface settings-card">
+            <p class="eyebrow mb-4">Apparence</p>
+            <div class="settings-segmented" role="radiogroup" aria-label="Thème de l’interface">
+              <label class="settings-choice">
+                <input type="radio" name="settings-theme" value="auto" />
+                <span>Auto</span>
+              </label>
+              <label class="settings-choice">
+                <input type="radio" name="settings-theme" value="light" />
+                <span>Clair</span>
+              </label>
+              <label class="settings-choice">
+                <input type="radio" name="settings-theme" value="dark" checked />
+                <span>Sombre</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="card-surface settings-card">
+            <p class="eyebrow mb-4">Langue</p>
+            <label for="settings-language" class="text-xs text-muted block mb-2">Langue de l’interface</label>
+            <select id="settings-language" class="input">
+              <option value="fr">Français (FR)</option>
+              <option value="en">English (EN)</option>
+            </select>
+          </section>
+
+          <section class="card-surface settings-card">
+            <p class="eyebrow mb-4">Unités de mesure</p>
+            <div class="grid-2 gap-4">
+              <div>
+                <span class="text-xs text-muted block mb-2">Température</span>
+                <div class="settings-segmented" role="radiogroup" aria-label="Unité de température">
+                  <label class="settings-choice">
+                    <input type="radio" name="settings-temp-unit" value="C" checked />
+                    <span>°C</span>
+                  </label>
+                  <label class="settings-choice">
+                    <input type="radio" name="settings-temp-unit" value="F" />
+                    <span>°F</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <span class="text-xs text-muted block mb-2">Vitesse du vent</span>
+                <div class="settings-segmented" role="radiogroup" aria-label="Unité de vent">
+                  <label class="settings-choice">
+                    <input type="radio" name="settings-wind-unit" value="kmh" checked />
+                    <span>km/h</span>
+                  </label>
+                  <label class="settings-choice">
+                    <input type="radio" name="settings-wind-unit" value="mph" />
+                    <span>mph</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card-surface settings-card">
+            <p class="eyebrow mb-4">Mode utilisateur</p>
+            <label for="settings-mode" class="text-xs text-muted block mb-2">Profil contextuel des recommandations</label>
+            <select id="settings-mode" class="input">
+              <option value="citizen">Citoyen</option>
+              <option value="agri">Agri</option>
+              <option value="student">Étudiant</option>
+              <option value="traveler">Voyageur</option>
+              <option value="sport">Sportif</option>
+              <option value="pro">Pro</option>
+            </select>
+          </section>
+
+          <section class="card settings-card settings-danger" id="settings-danger-zone">
+            <p class="eyebrow text-accent mb-2">Zone de danger</p>
+            <p class="text-sm text-muted mb-4">
+              La suppression définitive efface votre profil, vos KGC Coins et l’ensemble de votre historique.
+            </p>
+            <button type="button" id="settings-delete-open" class="btn btn-danger btn-sm">Supprimer le compte</button>
+          </section>
+        </div>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <div class="modal-backdrop" id="settings-delete-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-delete-title">
+        <p class="eyebrow text-accent mb-2">Double confirmation requise</p>
+        <h2 id="settings-delete-title">Supprimer définitivement ce compte ?</h2>
+        <p class="text-sm text-muted mt-4">
+          Pour confirmer cette action irréversible, saisissez <strong>SUPPRIMER</strong> ci-dessous.
+        </p>
+        <input
+          type="text"
+          id="settings-delete-input"
+          class="input mt-4"
+          placeholder="SUPPRIMER"
+          autocomplete="off"
+        />
+        <div class="flex flex-wrap gap-4 mt-6">
+          <button type="button" id="settings-delete-cancel" class="btn btn-secondary">Annuler</button>
+          <button type="button" id="settings-delete-confirm" class="btn btn-danger" disabled>
+            Confirmer la suppression
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/settings.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+/* Variables globales — KGC Weather V3 (Éditorial Africain Contemporain) */
+:root {
+  /* Fonds dynamiques selon heure et météo */
+  --bg-morning: #1a1410;
+  --bg-afternoon: #0f0e0c;
+  --bg-evening: #18120e;
+  --bg-night: #08070a;
+  --bg-overcast: #14120f;
+  --bg-rain: #0d0c0e;
+  --bg-current: var(--bg-afternoon);
+
+  /* Couleurs */
+  --color-bg: #0a0908;
+  --color-bg-2: #111010;
+  --color-bg-3: #181715;
+  --color-bg-elevated: #1f1d1a;
+  --color-ink: #f4f1e8;
+  --color-ink-2: #c8c4b8;
+  --color-muted: #7a7670;
+  --color-subtle: #4a4844;
+  --color-accent: #c96442;
+  --color-accent-hover: #d97858;
+  --color-accent-glow: rgba(201, 100, 66, 0.4);
+  --color-gold: #d4a574;
+  --color-gold-glow: rgba(212, 165, 116, 0.4);
+  --color-line: rgba(244, 241, 232, 0.08);
+  --color-line-2: rgba(244, 241, 232, 0.14);
+  --color-line-strong: rgba(244, 241, 232, 0.24);
+  --color-success: #5b9a6f;
+  --color-warning: #d4a574;
+  --color-danger: #c95642;
+  --overlay-light: rgba(10, 9, 8, 0.4);
+  --overlay-medium: rgba(10, 9, 8, 0.65);
+  --overlay-heavy: rgba(10, 9, 8, 0.85);
+  --overlay-blur: rgba(10, 9, 8, 0.55);
+
+  /* Typographie */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', ui-monospace, monospace;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.75rem, 3vw, 2rem);
+  --text-4xl: clamp(2rem, 4vw, 2.5rem);
+  --text-5xl: clamp(2.5rem, 5vw, 3.5rem);
+  --text-6xl: clamp(3rem, 7vw, 5rem);
+  --text-7xl: clamp(3rem, 9vw, 6.75rem);
+  --text-8xl: clamp(4.75rem, 13vw, 11.5rem);
+  --leading-none: 0.88;
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+  --tracking-tightest: -0.05em;
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.1em;
+  --tracking-widest: 0.2em;
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+
+  /* Rayons (strictement <= 16px selon charte V3) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 8px 32px var(--color-accent-glow);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+  --duration-cinematic: 1200ms;
+  --transition-fast: var(--duration-fast) var(--ease-smooth);
+  --transition-base: var(--duration-base) var(--ease-smooth);
+  --transition-slow: var(--duration-slow) var(--ease-smooth);
+  --transition-cinematic: var(--duration-cinematic) var(--ease-out-expo);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-padding: clamp(1rem, 4vw, 3rem);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-navbar: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-cursor: 9000;
+  --z-loader: 10000;
+}
+
+/* Mode clair éditorial */
+[data-theme='light'] {
+  --bg-morning: #faf8f3;
+  --bg-afternoon: #faf8f3;
+  --bg-evening: #f6f1e7;
+  --bg-night: #f1ede4;
+  --bg-overcast: #f3efe6;
+  --bg-rain: #eff0ee;
+
+  --color-bg: #faf8f3;
+  --color-bg-2: #f0ece2;
+  --color-bg-3: #e7e2d6;
+  --color-bg-elevated: #ffffff;
+  --color-ink: #1a1614;
+  --color-ink-2: #5a5450;
+  --color-muted: #8a8480;
+  --color-subtle: #a8a29d;
+  --color-accent: #a04d2e;
+  --color-accent-hover: #b95a35;
+  --color-accent-glow: rgba(160, 77, 46, 0.24);
+  --color-gold: #b8874e;
+  --color-gold-glow: rgba(184, 135, 78, 0.24);
+  --color-line: rgba(26, 22, 20, 0.08);
+  --color-line-2: rgba(26, 22, 20, 0.15);
+  --color-line-strong: rgba(26, 22, 20, 0.24);
+  --overlay-light: rgba(250, 248, 243, 0.4);
+  --overlay-medium: rgba(250, 248, 243, 0.65);
+  --overlay-heavy: rgba(250, 248, 243, 0.85);
+  --overlay-blur: rgba(250, 248, 243, 0.68);
+  --shadow-sm: 0 2px 8px rgba(26, 22, 20, 0.04);
+  --shadow-md: 0 4px 20px rgba(26, 22, 20, 0.06);
+  --shadow-lg: 0 12px 32px rgba(26, 22, 20, 0.09);
+  --shadow-xl: 0 24px 64px rgba(26, 22, 20, 0.12);
+}
+
+:root[data-theme='contrast'] {
+  --color-bg: #050504;
+  --color-bg-2: #0d0c0b;
+  --color-line: rgba(244, 241, 232, 0.14);
+}

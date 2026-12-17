@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma série de connexions — KGC Weather V3</title>
+    <meta name="description" content="Suivez votre série quotidienne, débloquez des paliers KGC Coins et maintenez votre flamme active." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/series.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body data-page="series">
+    <div id="weather-bg" class="weather-bg" data-condition="dawn-dusk">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section series-main">
+        <header class="series-header mb-8">
+          <p class="eyebrow mb-2" data-i18n="series.eyebrow">Régularité quotidienne</p>
+          <h1 data-i18n="series.title">Ma série de <em>connexions</em></h1>
+          <p class="text-sm text-muted mt-2" data-i18n="series.subtitle">
+            Connectez-vous chaque jour pour entretenir votre flamme et débloquer des paliers KGC Coins.
+          </p>
+        </header>
+
+        <div id="streak-broken-banner" class="series-broken-alert hidden" role="status">
+          <strong>Flamme éteinte :</strong>
+          <span>Votre série s’est brisée. Recommencez à 1 jour.</span>
+        </div>
+
+        <section class="card-surface series-hero mb-8">
+          <div class="series-hero__flame-col">
+            <div class="series-flame-aura" id="streak-flame-wrap">
+              <svg id="streak-flame-svg" viewBox="0 0 120 140" class="series-flame-svg" role="img" aria-label="Flamme de série">
+                <defs>
+                  <linearGradient id="flameOuterGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#f2b880" />
+                    <stop offset="55%" stop-color="#c96442" />
+                    <stop offset="100%" stop-color="#8b341e" />
+                  </linearGradient>
+                  <linearGradient id="flameInnerGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#fff4d6" />
+                    <stop offset="100%" stop-color="#d4a574" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="series-flame-outer"
+                  d="M62 12 C62 12 96 42 96 80 C96 106 79 126 60 130 C41 126 24 106 24 80 C24 64 31 49 40 39 C41 51 49 58 56 61 C53 43 57 25 62 12 Z"
+                  fill="url(#flameOuterGrad)"
+                />
+                <path
+                  class="series-flame-inner"
+                  d="M61 54 C61 54 78 72 78 92 C78 106 70 116 60 118 C50 116 42 106 42 92 C42 82 47 73 53 67 C54 74 58 77 61 78 C60 69 60 61 61 54 Z"
+                  fill="url(#flameInnerGrad)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="series-hero__info">
+            <div class="series-counter-line">
+              <span class="series-big-count" id="streak-big-count">0</span>
+              <span class="series-counter-label" id="streak-unit-label">jours d’affilée</span>
+            </div>
+            <p class="text-sm text-muted mt-2" id="streak-start-date">Démarrez votre série aujourd’hui.</p>
+
+            <div class="series-progress-box mt-6">
+              <div class="flex-between text-xs mb-2">
+                <span class="text-muted" id="streak-next-label">Prochain palier : 3 jours (+25 coins)</span>
+                <span class="font-mono text-gold" id="streak-progress-pct">0%</span>
+              </div>
+              <div class="xp-track">
+                <div class="xp-fill" id="streak-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="series-hero__actions mt-6">
+              <button type="button" id="streak-checkin-btn" class="btn btn-primary btn-lg">
+                Se connecter aujourd’hui
+              </button>
+              <a href="rewards.html" class="btn btn-secondary">Voir mes récompenses</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card-surface mb-8">
+          <div class="flex-between flex-wrap gap-2 mb-4">
+            <div>
+              <p class="eyebrow mb-1">Activité hebdomadaire</p>
+              <h2>Les 7 derniers jours</h2>
+            </div>
+            <span class="badge" id="streak-today-badge">En attente</span>
+          </div>
+          <div class="series-week-grid" id="streak-week-calendar"></div>
+        </section>
+
+        <section class="series-stats-grid mb-8">
+          <article class="card-surface series-stat-card">
+            <p class="eyebrow mb-2">Série actuelle</p>
+            <span class="temp-display text-accent" id="streak-stat-current">0j</span>
+          </article>
+          <article class="card-surface series-stat-card">
+            <p class="eyebrow mb-2">Meilleure série</p>
+            <span class="temp-display text-gold" id="streak-stat-best">0j</span>
+          </article>
+          <article class="card-surface series-stat-card">
+            <p class="eyebrow mb-2">Total jours connectés</p>
+            <span class="temp-display" id="streak-stat-total">0j</span>
+          </article>
+        </section>
+
+        <section class="card-surface">
+          <p class="eyebrow mb-2">Paliers de fidélité</p>
+          <h2 class="mb-4">Récompenses par <em>palier</em></h2>
+          <p class="text-sm text-muted mb-6">
+            Règle stricte : manquer une journée réinitialise la flamme à 1 jour lors de votre prochaine connexion.
+          </p>
+          <div class="series-milestones-grid" id="streak-milestones-list"></div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/pages/series.js"></script>
+  </body>
+</html>

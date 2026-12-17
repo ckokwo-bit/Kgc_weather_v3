@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Récompenses &amp; KGC Coins — KGC Weather V3</title>
+    <meta name="description" content="Gagnez des KGC Coins via la roue de la fortune, les missions quotidiennes et le parrainage." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/rewards.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body data-page="rewards">
+    <div id="weather-bg" class="weather-bg" data-condition="dawn-dusk">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <canvas id="rewards-confetti" class="confetti-canvas hidden"></canvas>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section">
+        <header class="mb-8">
+          <p class="eyebrow mb-2">Programme KGC Coins</p>
+          <h1>Récompenses &amp; <em>Crédits</em></h1>
+        </header>
+
+        <section class="card-surface rewards-hero rewards-section mb-8">
+          <div>
+            <p class="eyebrow mb-2">Votre solde actuel</p>
+            <div class="rewards-balance">
+              <span class="temp-display text-gold" id="rewards-balance-val">0</span>
+              <span class="rewards-balance__unit">KGC Coins</span>
+            </div>
+            <p class="text-sm text-muted mt-2" id="rewards-meta">Série 0 j · Niveau 1</p>
+          </div>
+          <div class="rewards-history-box">
+            <p class="eyebrow mb-3">Historique récent</p>
+            <ul id="rewards-coin-history" class="rewards-history-list"></ul>
+          </div>
+        </section>
+
+        <section class="card-surface rewards-streak-card rewards-section mb-8">
+          <div class="rewards-streak-flame" id="rewards-streak-flame" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12.5 2C12.5 2 18 6.8 18 12.6C18 16.9 15.1 20.5 12 21.8C8.9 20.5 6 16.9 6 12.6C6 10.3 7.1 8.1 8.4 6.5C8.6 8.3 9.7 9.6 10.9 10C10.5 7.2 11.4 4.2 12.5 2Z" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow mb-1">Série de connexions</p>
+            <h2 id="rewards-streak-title">0 jour d’affilée</h2>
+            <p class="text-xs text-muted mt-1" id="rewards-streak-next">Prochain palier : 3 jours (+25 coins)</p>
+            <div class="xp-track mt-3">
+              <div class="xp-fill" id="rewards-streak-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <a href="series.html" class="btn btn-secondary btn-sm">Voir ma série</a>
+        </section>
+
+        <section id="fb-mission-card" class="card-surface rewards-fb-card rewards-section mb-8" aria-label="Mission spéciale Facebook">
+          <div class="rewards-fb-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </div>
+          <div class="rewards-fb-card__body">
+            <div class="flex items-center gap-3 flex-wrap mb-1">
+              <span class="eyebrow m-0">Mission spéciale</span>
+              <span class="badge badge-accent" id="fb-mission-badge">+50 KGC Coins</span>
+            </div>
+            <h2 id="fb-mission-title">Suivez KGC Weather sur Facebook pour 50 coins</h2>
+            <p class="text-sm text-muted mt-1" id="fb-mission-counter">Chargement de la communauté…</p>
+          </div>
+          <div class="rewards-fb-card__actions">
+            <a
+              href="https://www.facebook.com/profile.php?id=61572130796013"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="fb-follow-link"
+              class="btn btn-secondary btn-sm"
+            >
+              Suivre sur Facebook
+            </a>
+            <button type="button" id="fb-confirm-btn" class="btn btn-primary btn-sm">Confirmer</button>
+          </div>
+        </section>
+
+        <section class="rewards-grid rewards-section mb-8">
+          <article class="card-surface flex-col items-center gap-6">
+            <div class="w-full">
+              <p class="eyebrow mb-2">Tirage quotidien (1×/jour)</p>
+              <h2>Roue de la <em>fortune</em></h2>
+              <p class="text-sm text-muted mt-2" id="rewards-wheel-status">Chargement du tirage…</p>
+              <p class="text-xs text-mono text-gold mt-2 hidden" id="rewards-wheel-countdown"></p>
+            </div>
+
+            <div class="wheel-wrap">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <svg id="rewards-wheel-svg" class="wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Roue KGC Coins de 10 à 1000"></svg>
+            </div>
+
+            <button type="button" id="rewards-spin-btn" class="btn btn-primary btn-lg">Tourner la roue</button>
+          </article>
+
+          <div class="flex-col gap-6">
+            <article class="card-surface">
+              <p class="eyebrow mb-2">Objectifs du jour</p>
+              <h2 class="mb-4">Missions <em>quotidiennes</em></h2>
+              <div id="rewards-missions-list" class="flex-col gap-4"></div>
+            </article>
+
+            <article class="card-surface">
+              <p class="eyebrow mb-2">Invitation</p>
+              <h2 class="mb-2">Parrainage <em>actif</em></h2>
+              <p class="text-sm text-muted mb-4">
+                Partagez votre code personnel : gagnez <strong>+500 coins</strong> par filleul inscrit et offrez-lui <strong>+100 coins</strong> dès son arrivée.
+              </p>
+              <div class="rewards-referral-bar">
+                <code id="rewards-referral-code" class="rewards-referral-code">KGC-0000</code>
+                <button type="button" id="rewards-copy-code" class="btn btn-secondary btn-sm">Copier le code</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rewards-section">
+          <p class="eyebrow mb-4">Distinctions &amp; Badges</p>
+          <div id="rewards-badges-grid" class="rewards-badges-grid"></div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <div class="modal-backdrop" id="rewards-wheel-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rewards-modal-title">
+        <p class="eyebrow text-gold mb-2">Gain remporté</p>
+        <h2 id="rewards-modal-title">+50 KGC Coins</h2>
+        <p class="text-sm text-muted mt-4" id="rewards-modal-desc"></p>
+        <button type="button" id="rewards-modal-close" class="btn btn-primary mt-6">Continuer</button>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/rewards.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

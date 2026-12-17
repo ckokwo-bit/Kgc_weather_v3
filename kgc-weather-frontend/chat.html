@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conseiller KGCAI — KGC Weather V3</title>
+    <meta name="description" content="Discutez avec l’assistant météo contextuel KGCAI." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="clouds">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container">
+        <section class="pt-8">
+          <div class="flex-between flex-wrap gap-4">
+            <div>
+              <p class="eyebrow mb-2">Assistant météorologique</p>
+              <h1>Conseiller <em>KGCAI</em></h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-gold" id="chat-quota">Chargement du quota...</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="chat-layout">
+          <aside class="chat-sidebar">
+            <button type="button" id="chat-new-btn" class="btn btn-secondary w-full">
+              <img src="assets/icons/plus.svg" alt="" width="16" height="16" />
+              <span>Nouvelle discussion</span>
+            </button>
+            <p class="eyebrow mt-2">Historique</p>
+            <ul id="chat-conversations" class="flex-col gap-2"></ul>
+          </aside>
+
+          <div class="chat-main">
+            <div id="chat-messages" class="chat-messages"></div>
+
+            <div id="chat-suggestions" class="p-4 flex flex-wrap gap-2">
+              <button type="button" class="btn btn-secondary btn-sm" data-chat-chip>Va-t-il pleuvoir aujourd’hui ?</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-chat-chip>Comment m’habiller ce matin ?</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-chat-chip>Tendance de la semaine</button>
+            </div>
+
+            <div id="chat-upgrade" class="p-4 hidden">
+              <div class="card flex-between flex-wrap gap-4">
+                <div>
+                  <p class="text-sm" id="chat-upgrade-msg">Limite atteinte (5/5). Continuer avec 15 coins ?</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="chat-paywall-unlock-btn" class="btn btn-primary btn-sm">Continuer (−15 coins)</button>
+                  <a href="rewards.html" id="chat-earn-coins-link" class="btn btn-secondary btn-sm">Gagner des coins</a>
+                </div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="chat-composer">
+              <label for="chat-input" class="sr-only">Votre question météo</label>
+              <input type="text" id="chat-input" class="input" placeholder="Interroger le bulletin météo..." required />
+              <button type="submit" id="chat-send" class="btn btn-primary">
+                <img src="assets/icons/send.svg" alt="Envoyer" width="16" height="16" />
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/chat.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

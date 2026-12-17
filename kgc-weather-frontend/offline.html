@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mode hors-ligne — KGC Weather V3</title>
+    <meta name="description" content="Vous êtes actuellement hors-ligne sur KGC Weather V3." />
+    <meta name="theme-color" content="#c96442" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <main class="page-shell maintenance-stage">
+      <img src="assets/logo/kgc-k-dark.png" alt="KGC Technologies" class="maintenance-logo kgc-brand__logo--dark" />
+      <img src="assets/logo/kgc-k-light.png" alt="KGC Technologies" class="maintenance-logo kgc-brand__logo--light" />
+      <p class="eyebrow">Connexion interrompue</p>
+      <h1>Vous êtes <em>hors-ligne</em>.</h1>
+      <p class="text-muted" style="max-width: 48ch;">
+        La connexion réseau semble momentanément indisponible. Vous pouvez consulter les dernières données météo enregistrées ou réessayer dès le retour du réseau.
+      </p>
+      <div class="flex flex-wrap gap-4" style="justify-content: center;">
+        <button type="button" id="offline-retry-btn" class="btn btn-primary">Réessayer</button>
+        <a href="dashboard.html" class="btn btn-secondary">Ouvrir le bulletin en cache</a>
+      </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+      document.getElementById('offline-retry-btn')?.addEventListener('click', () => {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

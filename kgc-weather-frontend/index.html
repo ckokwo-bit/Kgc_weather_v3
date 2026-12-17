@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KGC Weather V3 — Météo éditoriale africaine</title>
+    <meta name="description" content="Prévisions atmosphériques précises pour toutes les villes d’Afrique et du monde, analyses contextuelles et planificateur d’événements." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="dawn-dusk">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main">
+        <!-- 1. Hero Studio -->
+        <section class="studio-container landing-hero studio-hero">
+          <div>
+            <p class="eyebrow mb-6">Édition 2026 · Afrique &amp; Monde</p>
+            <h1 class="js-split-hero studio-hero__title">Lire le ciel avec <em>retenue</em>.</h1>
+            <p class="mt-8 studio-hero__lead">
+              Des milliers de villes disponibles. Températures horaires, averses locales et conseils calibrés pour vos déplacements quotidiens.
+            </p>
+            <div class="landing-actions mt-8" id="landing-hero-actions">
+              <a href="register.html" class="btn btn-primary btn-lg">Créer un compte</a>
+              <a href="login.html" class="btn btn-secondary btn-lg">Se connecter</a>
+              <a href="dashboard.html" class="landing-anon-link">Continuer en anonyme</a>
+            </div>
+          </div>
+
+          <figure class="landing-hero__visual">
+            <img src="assets/backgrounds/dawn-dusk.jpg" alt="Horizon atmosphérique africain" loading="lazy" />
+            <div class="landing-hero__scrim" aria-hidden="true"></div>
+            <figcaption class="landing-hero__caption">
+              <div class="flex-between flex-wrap gap-2">
+                <span class="eyebrow" id="landing-region-label">Votre région</span>
+                <span class="live-indicator">Temps réel</span>
+              </div>
+              <p class="text-sm mt-2" id="landing-region-weather">Toutes les villes d’Afrique et du monde, en temps réel.</p>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 2. Features Studio (3) -->
+        <section class="studio-container studio-section reveal">
+          <p class="eyebrow mb-6">Architecture éditoriale</p>
+          <h2 class="studio-section__title mb-8">Trois lectures complémentaires du temps.</h2>
+          <div class="editorial-grid-3 studio-features-grid">
+            <article class="editorial-feature">
+              <span class="text-mono text-xs text-accent">01</span>
+              <h3>Météo instantanée &amp; 7 jours</h3>
+              <p>Cadrans animés, courbe thermique heure par heure et probabilités de pluie pour toutes les villes d’Afrique et du monde.</p>
+            </article>
+            <article class="editorial-feature">
+              <span class="text-mono text-xs text-accent">02</span>
+              <h3>Conseiller KGCAI &amp; Tenue</h3>
+              <p>Analyse contextuelle de la journée, suggestions vestimentaires et activités adaptées aux conditions réelles.</p>
+            </article>
+            <article class="editorial-feature">
+              <span class="text-mono text-xs text-accent">03</span>
+              <h3>Économie KGC Coins</h3>
+              <p>Cumulez des pièces à chaque connexion, mission ou tirage quotidien et débloquez vos analyses personnalisées.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. CTA Final -->
+        <section class="studio-container studio-section studio-cta reveal">
+          <p class="eyebrow mb-6">Accès immédiat</p>
+          <h2 class="studio-section__title mb-8">Ouvrir le bulletin du jour.</h2>
+          <div class="landing-actions" id="landing-footer-actions">
+            <a href="register.html" class="btn btn-primary btn-lg">Créer un compte</a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Se connecter</a>
+            <a href="dashboard.html" class="landing-anon-link">Continuer en anonyme</a>
+          </div>
+          <div id="landing-ad-slot" class="ad-banner-slot hidden mt-8"></div>
+        </section>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/landing.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

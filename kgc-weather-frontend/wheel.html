@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roue des récompenses — KGC Weather V3</title>
+    <meta name="description" content="Tournez la roue quotidienne de KGC Weather V3 pour gagner XP et pièces." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg" data-condition="dawn-dusk">
+      <div class="weather-bg__layer weather-bg__layer--a"></div>
+      <div class="weather-bg__layer weather-bg__layer--b"></div>
+      <div class="weather-bg__scrim"></div>
+      <div id="weather-bg-particles" class="weather-bg__particles"></div>
+    </div>
+
+    <canvas id="wheel-confetti" class="confetti-canvas hidden"></canvas>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container section">
+        <div class="dash-grid">
+          <section class="card-surface flex-col items-center gap-6 p-8">
+            <div class="w-full">
+              <p class="eyebrow mb-2">Tirage journalier</p>
+              <h1>Roue des <em>récompenses</em></h1>
+              <p class="text-sm text-muted mt-2" id="wheel-status">Vérification de disponibilité...</p>
+              <p class="text-xs text-mono text-gold mt-2 hidden" id="wheel-countdown"></p>
+            </div>
+
+            <div class="wheel-wrap my-8">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <svg id="wheel-svg" class="wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Roue à 8 segments"></svg>
+            </div>
+
+            <button type="button" id="wheel-spin-btn" class="btn btn-primary btn-lg">Tourner</button>
+          </section>
+
+          <aside class="card-surface">
+            <p class="eyebrow mb-4">Historique des gains</p>
+            <ul id="wheel-history"></ul>
+          </aside>
+        </div>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <div class="modal-backdrop" id="wheel-reward-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wheel-reward-title">
+        <div class="flex items-center gap-4 mb-4">
+          <img id="wheel-reward-icon" src="assets/icons/award.svg" alt="" width="28" height="28" />
+          <p class="eyebrow">Tirage remporté</p>
+        </div>
+        <h2 id="wheel-reward-title">Vous avez gagné +50 XP</h2>
+        <p class="mt-4 text-muted" id="wheel-reward-desc"></p>
+        <button type="button" id="wheel-modal-close" class="btn btn-primary mt-6">Super</button>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/wheel.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>

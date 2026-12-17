@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centre d’aide — KGC Weather V3</title>
+    <meta name="description" content="Guide complet KGC Weather V3 : météo, cadrans, Analyse KGC AI, Chat, Planificateur, Roue, Séries, Mission Facebook, PWA et support." />
+    <meta name="theme-color" content="#c96442" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KGC Weather" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/favicon-180.png" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/weather-background.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+    <link rel="stylesheet" href="css/pages/help.css" />
+  </head>
+  <body data-page="help">
+    <div id="weather-bg" class="weather-bg" data-condition="clear" data-moment="afternoon">
+      <div class="weather-bg__image"></div>
+      <div class="weather-bg__glow"></div>
+      <div class="weather-bg__flash"></div>
+      <div class="weather-bg__overlay"></div>
+      <div class="weather-bg__vignette"></div>
+      <canvas class="weather-bg__canvas"></canvas>
+    </div>
+
+    <div class="page-shell">
+      <div id="navbar-root"></div>
+
+      <main class="page-main container help-main">
+        <header class="help-hero">
+          <p class="eyebrow" data-i18n="help.eyebrow">Documentation</p>
+          <h1 data-i18n="help.title">Centre <em>d’aide</em></h1>
+          <p class="help-hero__desc" data-i18n="help.desc">
+            Toutes les réponses essentielles pour lire vos prévisions, profiter de l’analyse gratuite, gérer vos KGC Coins et personnaliser KGC Weather.
+          </p>
+          <div class="help-search">
+            <label for="help-search-input" class="sr-only">Rechercher dans l’aide</label>
+            <input
+              type="search"
+              id="help-search-input"
+              class="input"
+              data-i18n-placeholder="help.search_placeholder"
+              placeholder="Rechercher un sujet (ex : lune, chat, planificateur, facebook, pwa...)"
+              autocomplete="off"
+            />
+          </div>
+        </header>
+
+        <div class="help-layout">
+          <aside class="help-toc" aria-label="Sommaire du centre d’aide">
+            <p class="help-toc__title">Rubriques</p>
+            <nav class="help-toc__nav">
+              <a href="#help-forecast">1. Lire la météo</a>
+              <a href="#help-dials">2. Les 4 cadrans</a>
+              <a href="#help-analysis">3. Analyse KGC AI</a>
+              <a href="#help-chat">4. Chat KGCAI</a>
+              <a href="#help-planner">5. Planificateur</a>
+              <a href="#help-wheel">6. Roue de la fortune</a>
+              <a href="#help-streaks">7. Séries quotidiennes</a>
+              <a href="#help-facebook">8. Mission Facebook</a>
+              <a href="#help-city">9. Changer de ville</a>
+              <a href="#help-theme">10. Thème clair / sombre</a>
+              <a href="#help-pwa">11. Installer l’app (PWA)</a>
+              <a href="#help-support">12. Support &amp; légal</a>
+            </nav>
+          </aside>
+
+          <div class="help-content">
+            <section class="help-faq" id="help-faq-list" aria-label="Questions fréquentes">
+              <article id="help-forecast" class="help-item is-open" data-keywords="météo prévisions température ressenti 24h 7 jours">
+                <button type="button" class="help-item__trigger" aria-expanded="true">
+                  <span>1. Comment lire les prévisions météo ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel">
+                  <p>
+                    En haut du tableau de bord, le bloc principal affiche la ville active, la température mesurée en temps réel, la température ressentie et l’état du ciel.
+                  </p>
+                  <p>
+                    En dessous, la courbe horaire sur <strong>24 heures</strong> montre l’évolution thermique et le risque de pluie heure par heure, suivie des tendances complètes sur <strong>7 jours</strong>.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-dials" class="help-item" data-keywords="cadrans soleil lune nuit vent boussole humidité pression hpa">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>2. Comment lire les 4 cadrans atmosphériques ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    <strong>Soleil / Cycle nocturne :</strong> le jour, l’arc terracotta suit la course du soleil entre le lever et le coucher. La nuit, l’arc passe en gris foncé et affiche une <strong>lune</strong> pour suivre l’avancement jusqu’à l’aube.
+                  </p>
+                  <p>
+                    <strong>Vent :</strong> la boussole pointe la provenance du vent et affiche sa vitesse au centre. Les filets circulaires tournent selon son intensité.
+                  </p>
+                  <p>
+                    <strong>Humidité &amp; Pression :</strong> la goutte se remplit de 0 à 100% selon l’humidité relative ; le baromètre indique la pression en hPa (basse sous 1005 hPa, normale entre 1005 et 1020 hPa, haute au-dessus).
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-analysis" class="help-item" data-keywords="analyse ia gratuite synthèse confiance conseils tenue activités">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>3. Comment utiliser l’Analyse KGC AI gratuite ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    L’Analyse KGC AI est <strong>100% gratuite</strong>. Cliquez sur la carte <em>Analyse KGC AI</em> du tableau de bord pour déplier la synthèse éditoriale du jour, son indice de fiabilité et ses recommandations pratiques.
+                  </p>
+                  <p>
+                    Les deux cartes voisines (<em>Vêtements</em> et <em>Activités</em>) ouvrent directement les tiroirs détaillés adaptés aux conditions de la ville affichée.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-chat" class="help-item" data-keywords="chat kgcai ia messages gratuits 5 limite 15 coins">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>4. Comment fonctionne le Chat KGCAI ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Le conseiller KGCAI répond à vos questions météo précises en tenant compte de la situation en direct. Les comptes gratuits bénéficient de <strong>5 messages gratuits par jour</strong> (illimités en compte Premium).
+                  </p>
+                  <p>
+                    Au-delà de la limite quotidienne, vous pouvez envoyer un message supplémentaire pour <strong>15 KGC Coins</strong> ou attendre le renouvellement du lendemain.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-planner" class="help-item" data-keywords="planificateur événement mariage sortie date 50 coins">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>5. Comment utiliser le Planificateur d’événements ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Ouvrez l’onglet <strong>Planificateur</strong>, choisissez la ville, la date prévue et la nature de votre sortie (réception, marché, randonnée, chantier, trajet).
+                  </p>
+                  <p>
+                    Chaque évaluation coûte <strong>50 KGC Coins</strong> et fournit un indice de faisabilité sur 10, le niveau de risque et des mesures logistiques concrètes.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-wheel" class="help-item" data-keywords="roue fortune tirage jour jackpot 10 1000 coins">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>6. Comment tourner la Roue de la fortune ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Rendez-vous sur la page <strong>Récompenses</strong>. Chaque membre connecté dispose d’<strong>un tirage par jour</strong> pour remporter entre <strong>+10 et +1000 KGC Coins</strong>.
+                  </p>
+                  <p>
+                    Une fois le tirage effectué, un compte à rebours indique le temps restant jusqu’au prochain essai.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-streaks" class="help-item" data-keywords="série streak flamme duolingo paliers 3 7 14 30 100 jours">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>7. Comment fonctionnent les Séries quotidiennes ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Chaque jour où vous consultez KGC Weather en étant connecté prolonge votre <strong>série de connexions</strong> (représentée par la flamme dans la barre supérieure).
+                  </p>
+                  <p>
+                    Atteindre les paliers de <strong>3, 7, 14, 30 et 100 jours</strong> débloque automatiquement des bonus de KGC Coins et le badge <em>Flamme Centenaire</em>.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-facebook" class="help-item" data-keywords="facebook mission spéciale 50 coins suivre communauté">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>8. Comment valider la Mission Facebook (+50 coins) ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Depuis la page <strong>Récompenses</strong>, ouvrez le bloc <em>Mission spéciale</em>, cliquez sur <strong>Suivre sur Facebook</strong> pour visiter la page officielle KGC Technologies, puis cliquez sur <strong>Confirmer</strong> à votre retour.
+                  </p>
+                  <p>
+                    Un bonus unique de <strong>+50 KGC Coins</strong> est immédiatement crédité sur votre compte.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-city" class="help-item" data-keywords="ville changer recherche géolocalisation favoris">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>9. Comment changer de ville ou utiliser la géolocalisation ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Saisissez n’importe quelle ville mondiale dans la barre de recherche de l’en-tête du tableau de bord et sélectionnez la suggestion ou appuyez sur Entrée.
+                  </p>
+                  <p>
+                    Le bouton de localisation situé à droite du champ détecte votre position pour afficher la station la plus proche.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-theme" class="help-item" data-keywords="thème clair sombre apparence paramètres settings soleil lune">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>10. Comment passer du mode sombre au mode clair ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Utilisez l’icône Soleil/Lune directement dans la barre de navigation en haut à droite sur n’importe quelle page, ou ouvrez la page <a href="settings.html" class="text-accent">Paramètres</a> pour choisir entre mode sombre, mode clair ou automatique.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-pwa" class="help-item" data-keywords="pwa installer application hors ligne offline mobile icône">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>11. Comment installer l’application (PWA &amp; mode hors-ligne) ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Sur mobile ou ordinateur compatible, cliquez sur le bouton <strong>Installer l’application</strong> dans le pied de page ou le menu mobile, ou utilisez l’option <em>Ajouter à l’écran d’accueil</em> de votre navigateur.
+                  </p>
+                  <p>
+                    Une fois installée, l’application met en cache la dernière météo consultée pour rester accessible même sans réseau.
+                  </p>
+                </div>
+              </article>
+
+              <article id="help-support" class="help-item" data-keywords="contact support email facebook aide légal cgu confidentialité">
+                <button type="button" class="help-item__trigger" aria-expanded="false">
+                  <span>12. Comment contacter le support ou consulter les documents légaux ?</span>
+                  <span class="help-item__icon" aria-hidden="true">+</span>
+                </button>
+                <div class="help-item__panel" hidden>
+                  <p>
+                    Pour toute question technique, récupération d’accès ou remarque, écrivez à <a href="mailto:kgctechnologies1@gmail.com" class="text-accent">kgctechnologies1@gmail.com</a> ou rejoignez notre <a href="https://www.facebook.com/profile.php?id=61572130796013" target="_blank" rel="noopener noreferrer" class="text-accent">page Facebook officielle</a>.
+                  </p>
+                  <p>
+                    Documents officiels : <a href="legal.html" class="text-accent">Mentions légales</a> · <a href="privacy.html" class="text-accent">Confidentialité</a> · <a href="terms.html" class="text-accent">Conditions d’utilisation</a>.
+                  </p>
+                </div>
+              </article>
+            </section>
+
+            <p class="help-empty hidden" id="help-empty-state" data-i18n="help.empty">
+              Aucun résultat ne correspond à votre recherche.
+            </p>
+
+            <div class="help-footer-cta flex flex-wrap gap-4">
+              <a href="dashboard.html" class="btn btn-secondary dash-press" data-i18n="help.back">← Retour au bulletin météo</a>
+              <a href="https://www.facebook.com/profile.php?id=61572130796013" target="_blank" rel="noopener noreferrer" class="btn btn-primary dash-press">
+                Suivez-nous sur Facebook
+              </a>
+              <a href="mailto:kgctechnologies1@gmail.com" class="btn btn-secondary dash-press">
+                kgctechnologies1@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/weather-bg.js"></script>
+    <script src="js/components/navbar.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/pages/help.js"></script>
+    <script src="js/cookies.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
